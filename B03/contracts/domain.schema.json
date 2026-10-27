@@ -1,0 +1,771 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/b03/domain.schema.json",
+  "title": "B03 proposed domain definitions",
+  "$defs": {
+    "Patient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "display_name",
+        "birth_year",
+        "preferred_contact",
+        "care_program",
+        "status",
+        "is_fictional",
+        "updated_at",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "birth_year": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2026
+        },
+        "preferred_contact": {
+          "type": "string",
+          "enum": [
+            "portal",
+            "phone"
+          ]
+        },
+        "care_program": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "inactive"
+          ]
+        },
+        "is_fictional": {
+          "const": true
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "Prescription": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "patient_id",
+        "medication_label",
+        "status",
+        "refills_remaining",
+        "next_fill_date",
+        "review_required",
+        "is_fictional",
+        "updated_at",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "patient_id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "medication_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending_review",
+            "active",
+            "on_hold",
+            "discontinued"
+          ]
+        },
+        "refills_remaining": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "next_fill_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "is_fictional": {
+          "const": true
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "FollowUpTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "patient_id",
+        "prescription_id",
+        "title",
+        "reason",
+        "status",
+        "priority",
+        "due_at",
+        "assigned_role",
+        "completed_at",
+        "is_fictional",
+        "updated_at",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "patient_id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "prescription_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z]+_[0-9]{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "refill",
+            "missing_information",
+            "shipment_exception",
+            "pharmacist_review"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "in_progress",
+            "completed"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "routine",
+            "high"
+          ]
+        },
+        "due_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "assigned_role": {
+          "type": "string",
+          "enum": [
+            "technician",
+            "pharmacist"
+          ]
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_fictional": {
+          "const": true
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "Shipment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "patient_id",
+        "prescription_id",
+        "status",
+        "carrier_label",
+        "tracking_reference",
+        "estimated_delivery_date",
+        "delivered_at",
+        "exception_note",
+        "is_fictional",
+        "updated_at",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "patient_id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "prescription_id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "preparing",
+            "in_transit",
+            "delayed",
+            "delivered",
+            "cancelled"
+          ]
+        },
+        "carrier_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tracking_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "estimated_delivery_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "delivered_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exception_note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_fictional": {
+          "const": true
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "Source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "locator",
+        "record_id",
+        "excerpt",
+        "retrieved_at",
+        "is_fictional"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "simulated_record",
+            "synthetic_reference"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z]+_[0-9]{3}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "is_fictional": {
+          "const": true
+        }
+      }
+    },
+    "LibrarianRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "patient_id",
+        "question"
+      ],
+      "properties": {
+        "patient_id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "Claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "source_ids"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]+_[0-9]{3}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "LibrarianResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "request_id",
+        "patient_id",
+        "generated_at",
+        "status",
+        "answer",
+        "claims",
+        "sources",
+        "missing_information",
+        "insufficient_evidence",
+        "pharmacist_review_required",
+        "review_reasons",
+        "limitations",
+        "is_fictional"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "patient_id": {
+          "type": "string",
+          "pattern": "^[a-z]+_[0-9]{3}$"
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "answered",
+            "insufficient_evidence",
+            "conflicting_evidence"
+          ]
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Claim"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Source"
+          }
+        },
+        "missing_information": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "insufficient_evidence": {
+          "type": "boolean"
+        },
+        "pharmacist_review_required": {
+          "type": "boolean"
+        },
+        "review_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "is_fictional": {
+          "const": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "answered"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "insufficient_evidence": {
+                "const": false
+              },
+              "claims": {
+                "minItems": 1
+              },
+              "sources": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "insufficient_evidence": {
+                "const": true
+              },
+              "missing_information": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pharmacist_review_required": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "review_reasons": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "review_reasons": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "conflicting_evidence"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pharmacist_review_required": {
+                "const": true
+              },
+              "sources": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "TaskUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "expected_version"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "in_progress",
+            "completed"
+          ]
+        },
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "Error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "message",
+            "request_id",
+            "retryable"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "NOT_FOUND",
+                "INVALID_REQUEST",
+                "VERSION_CONFLICT",
+                "INVALID_TRANSITION",
+                "PROVIDER_UNAVAILABLE",
+                "INVALID_AI_OUTPUT",
+                "UNAUTHORIZED",
+                "FORBIDDEN"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "request_id": {
+              "type": "string",
+              "pattern": "^[a-z]+_[0-9]{3}$"
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "PatientList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Patient"
+          }
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "PrescriptionList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Prescription"
+          }
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "FollowUpTaskList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FollowUpTask"
+          }
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ShipmentList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Shipment"
+          }
+        },
+        "next_cursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

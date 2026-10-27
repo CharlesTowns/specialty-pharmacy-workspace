@@ -1,0 +1,62 @@
+[
+  {
+    "id": "task_001",
+    "patient_id": "pat_001",
+    "prescription_id": "rx_001",
+    "title": "Confirm upcoming refill contact",
+    "reason": "refill",
+    "status": "open",
+    "priority": "routine",
+    "due_at": "2026-10-28T12:00:00Z",
+    "assigned_role": "technician",
+    "completed_at": null,
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  },
+  {
+    "id": "task_002",
+    "patient_id": "pat_002",
+    "prescription_id": "rx_002",
+    "title": "Obtain missing authorization record",
+    "reason": "missing_information",
+    "status": "open",
+    "priority": "routine",
+    "due_at": "2026-10-29T12:00:00Z",
+    "assigned_role": "pharmacist",
+    "completed_at": null,
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  },
+  {
+    "id": "task_003",
+    "patient_id": "pat_003",
+    "prescription_id": "rx_003",
+    "title": "Review simulated delivery delay",
+    "reason": "shipment_exception",
+    "status": "open",
+    "priority": "high",
+    "due_at": "2026-10-30T12:00:00Z",
+    "assigned_role": "technician",
+    "completed_at": null,
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  },
+  {
+    "id": "task_004",
+    "patient_id": "pat_004",
+    "prescription_id": "rx_004",
+    "title": "Resolve conflicting reference information",
+    "reason": "pharmacist_review",
+    "status": "open",
+    "priority": "high",
+    "due_at": "2026-10-31T12:00:00Z",
+    "assigned_role": "pharmacist",
+    "completed_at": null,
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  }
+]

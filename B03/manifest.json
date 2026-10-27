@@ -1,0 +1,122 @@
+[
+  {
+    "path": "README.md",
+    "bytes": 2424,
+    "sha256": "adf6a9d7e3a0d2c2c6d29f2b7a476bf78ba976b73067918fdc4cc401fe90bcbd"
+  },
+  {
+    "path": "contracts/ai-librarian-response.schema.json",
+    "bytes": 4878,
+    "sha256": "2d826a307547edaa085105f80a60f80c2f9b1f92f647c3bd8aa5f518cac86b58"
+  },
+  {
+    "path": "contracts/domain.schema.json",
+    "bytes": 16671,
+    "sha256": "ff1a2ef9a8dbe1f8fb71a8da11a77f5e7216d140c47f490d3d1b9b87bce4b0e5"
+  },
+  {
+    "path": "contracts/openapi.json",
+    "bytes": 32100,
+    "sha256": "d37e5aeae059a14658e335f5db47a4fbb4009211aa98405cee9bad46be86e29d"
+  },
+  {
+    "path": "docs/AI_LIBRARIAN.md",
+    "bytes": 5291,
+    "sha256": "5475750cc4634664df1da4ef12c128ace1ae47a0bae490d90094cb5c2df6d744"
+  },
+  {
+    "path": "docs/API_CONTRACTS.md",
+    "bytes": 4900,
+    "sha256": "188a64c58f88761eb53d57962e2ef576c74355a2640f232962124594f45ac86b"
+  },
+  {
+    "path": "docs/FRONTEND_REQUIREMENTS.md",
+    "bytes": 3529,
+    "sha256": "18359db6f1baa0590617800ab9ec7cfaa79882b1c8011ca57c243a0b4047b5f4"
+  },
+  {
+    "path": "docs/REVIEW_CHECKLIST.md",
+    "bytes": 1476,
+    "sha256": "a7626d8efa198a9cc3d7b95403fcc5b2467aa04db90ca98bce048163a00cc3f2"
+  },
+  {
+    "path": "docs/SCENARIOS.md",
+    "bytes": 5001,
+    "sha256": "0835236a17dc7526d0b58820b88c9aaac3692493556312ec6cd34005610096b5"
+  },
+  {
+    "path": "fixtures/follow-up-tasks.json",
+    "bytes": 1639,
+    "sha256": "c4197ea791a9b4bc4d545a7b931893df288e5acdea37b1c3693cc049e4132e6c"
+  },
+  {
+    "path": "fixtures/librarian-request.json",
+    "bytes": 80,
+    "sha256": "9dae1dcbabd536d990584b61f8430b06aeb4e7b1b6c29504d302c792bb363b8d"
+  },
+  {
+    "path": "fixtures/librarian-responses.json",
+    "bytes": 3096,
+    "sha256": "08e6ee6b041cbea55921a7a59a5adcf28381a18c1faaced9b8aeea5ce69b5999"
+  },
+  {
+    "path": "fixtures/patients.json",
+    "bytes": 1430,
+    "sha256": "0124a1d6385cf897134ae39abc3b1ba9aa7b2fb89ed935495e066fd954e2e6c4"
+  },
+  {
+    "path": "fixtures/prescriptions.json",
+    "bytes": 1362,
+    "sha256": "805673621841e9b64eb1d34f15e409ae4b12eabda54d1ead9eb5e575a5275d89"
+  },
+  {
+    "path": "fixtures/provider-error.json",
+    "bytes": 203,
+    "sha256": "ecea12b0c17786289936913df84e060aafedb2b6a7f25b5abd410cb73b4ee62d"
+  },
+  {
+    "path": "fixtures/shipments.json",
+    "bytes": 840,
+    "sha256": "228110b2b16e02bc6717c6f55d5db5aac5b05b158c768de4717ad731a6de8627"
+  },
+  {
+    "path": "fixtures/sources.json",
+    "bytes": 953,
+    "sha256": "b57769004c87a0e191578469a326331384db7cf30b670bf12775f559901c97e7"
+  },
+  {
+    "path": "fixtures/task-update.json",
+    "bytes": 55,
+    "sha256": "8a70fbb10ba36dcf97f6dc42331072f120e6b62709ca77b43681ef5585351cef"
+  },
+  {
+    "path": "types/contracts.ts",
+    "bytes": 2914,
+    "sha256": "25483afefba28715032fb3736df9f9b76b138a8012cbf99bce5d1d1b6f2a0583"
+  },
+  {
+    "path": "types/service-contract.ts",
+    "bytes": 1208,
+    "sha256": "294d5f5998970fcce3745f3df871c86fffaaddf04a00af8be084e819629d9586"
+  },
+  {
+    "path": "types/tsconfig.json",
+    "bytes": 184,
+    "sha256": "d80a7b17a495052a8a5c1bd2ab1c5f15ca57fe39a4a205e37b1889ce0f6deef1"
+  },
+  {
+    "path": "validation/RESULTS.md",
+    "bytes": 1489,
+    "sha256": "e8b4514cf57e7ee6d4262bf8184671a0556ee1e55270e8a5a831cd07bb4be90c"
+  },
+  {
+    "path": "validation/requirements.txt",
+    "bytes": 49,
+    "sha256": "e58bb9bd78e102871d5b97a96a1ab4aeefddf9e3763d9cbc7d3b7f22405f4492"
+  },
+  {
+    "path": "validation/validate.py",
+    "bytes": 4579,
+    "sha256": "7b210fd985c94c4a7beb91245315c703d26aa90acf74a6aacfe6ae34fdd52eee"
+  }
+]

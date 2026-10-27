@@ -1,0 +1,103 @@
+[
+  {
+    "schema_version": "0.1.0",
+    "request_id": "req_001",
+    "patient_id": "pat_001",
+    "generated_at": "2026-10-26T10:00:00Z",
+    "status": "answered",
+    "answer": "The simulated prescription lists the next fill date as November 2, 2026.",
+    "claims": [
+      {
+        "text": "Next fill date is 2026-11-02.",
+        "source_ids": [
+          "src_001"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "src_001",
+        "kind": "simulated_record",
+        "title": "Avery prescription snapshot",
+        "locator": "fixture://prescriptions/rx_001",
+        "record_id": "rx_001",
+        "excerpt": "Status active; next fill date 2026-11-02; refills remaining 2.",
+        "retrieved_at": "2026-10-26T10:00:00Z",
+        "is_fictional": true
+      }
+    ],
+    "missing_information": [],
+    "insufficient_evidence": false,
+    "pharmacist_review_required": false,
+    "review_reasons": [],
+    "limitations": [
+      "Fictional demonstration only; not clinical guidance."
+    ],
+    "is_fictional": true
+  },
+  {
+    "schema_version": "0.1.0",
+    "request_id": "req_002",
+    "patient_id": "pat_002",
+    "generated_at": "2026-10-26T10:00:00Z",
+    "status": "insufficient_evidence",
+    "answer": "The provided records do not establish authorization clearance.",
+    "claims": [],
+    "sources": [],
+    "missing_information": [
+      "Authorization clearance record"
+    ],
+    "insufficient_evidence": true,
+    "pharmacist_review_required": true,
+    "review_reasons": [
+      "Prescription requires review; missing clearance evidence."
+    ],
+    "limitations": [
+      "Fictional demonstration only; not clinical guidance."
+    ],
+    "is_fictional": true
+  },
+  {
+    "schema_version": "0.1.0",
+    "request_id": "req_003",
+    "patient_id": "pat_004",
+    "generated_at": "2026-10-26T10:00:00Z",
+    "status": "conflicting_evidence",
+    "answer": "The two synthetic workflow notes disagree about review completion. Pharmacist review is required.",
+    "claims": [],
+    "sources": [
+      {
+        "id": "src_002",
+        "kind": "synthetic_reference",
+        "title": "Synthetic workflow note A",
+        "locator": "fixture://references/ref_001",
+        "record_id": null,
+        "excerpt": "Demo workflow status: awaiting review.",
+        "retrieved_at": "2026-10-26T10:00:00Z",
+        "is_fictional": true
+      },
+      {
+        "id": "src_003",
+        "kind": "synthetic_reference",
+        "title": "Synthetic workflow note B",
+        "locator": "fixture://references/ref_002",
+        "record_id": null,
+        "excerpt": "Demo workflow status: review recorded as complete.",
+        "retrieved_at": "2026-10-26T10:00:00Z",
+        "is_fictional": true
+      }
+    ],
+    "missing_information": [
+      "Authoritative review status"
+    ],
+    "insufficient_evidence": true,
+    "pharmacist_review_required": true,
+    "review_reasons": [
+      "Conflicting evidence must be reconciled by a pharmacist."
+    ],
+    "limitations": [
+      "Fictional demonstration only; not clinical guidance."
+    ],
+    "is_fictional": true
+  }
+]

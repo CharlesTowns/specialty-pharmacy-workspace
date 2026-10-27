@@ -1,0 +1,57 @@
+[
+  {
+    "id": "pat_001",
+    "display_name": "Avery Demo",
+    "birth_year": 1983,
+    "preferred_contact": "portal",
+    "care_program": "Specialty therapy simulation",
+    "status": "active",
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  },
+  {
+    "id": "pat_002",
+    "display_name": "Blair Example",
+    "birth_year": 1986,
+    "preferred_contact": "phone",
+    "care_program": "Specialty therapy simulation",
+    "status": "active",
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  },
+  {
+    "id": "pat_003",
+    "display_name": "Casey Sample",
+    "birth_year": 1989,
+    "preferred_contact": "portal",
+    "care_program": "Specialty therapy simulation",
+    "status": "active",
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  },
+  {
+    "id": "pat_004",
+    "display_name": "Drew Fictional",
+    "birth_year": 1992,
+    "preferred_contact": "phone",
+    "care_program": "Specialty therapy simulation",
+    "status": "active",
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  },
+  {
+    "id": "pat_005",
+    "display_name": "Emery Test",
+    "birth_year": 1995,
+    "preferred_contact": "portal",
+    "care_program": "Specialty therapy simulation",
+    "status": "active",
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  }
+]

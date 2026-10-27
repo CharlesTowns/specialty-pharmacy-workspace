@@ -1,0 +1,50 @@
+[
+  {
+    "id": "rx_001",
+    "patient_id": "pat_001",
+    "medication_label": "Demo Specialty Therapy A (synthetic; not a real drug)",
+    "status": "active",
+    "refills_remaining": 2,
+    "next_fill_date": "2026-11-02",
+    "review_required": false,
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  },
+  {
+    "id": "rx_002",
+    "patient_id": "pat_002",
+    "medication_label": "Demo Specialty Therapy B (synthetic; not a real drug)",
+    "status": "pending_review",
+    "refills_remaining": 0,
+    "next_fill_date": null,
+    "review_required": true,
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  },
+  {
+    "id": "rx_003",
+    "patient_id": "pat_003",
+    "medication_label": "Demo Specialty Therapy C (synthetic; not a real drug)",
+    "status": "active",
+    "refills_remaining": 1,
+    "next_fill_date": "2026-11-03",
+    "review_required": false,
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  },
+  {
+    "id": "rx_004",
+    "patient_id": "pat_004",
+    "medication_label": "Demo Specialty Therapy D (synthetic; not a real drug)",
+    "status": "on_hold",
+    "refills_remaining": 0,
+    "next_fill_date": null,
+    "review_required": true,
+    "is_fictional": true,
+    "updated_at": "2026-10-26T10:00:00Z",
+    "version": 1
+  }
+]

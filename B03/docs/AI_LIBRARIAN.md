@@ -18,7 +18,7 @@ The frontend submits patient_id and a staff question. The backend retrieves fict
 
 | Field | Meaning |
 | --- | --- |
-| schema_version | Contract version, fixed at 0.1.0 |
+| schema_version | Contract version, fixed at 0.1.1 |
 | request_id, patient_id, generated_at | Server-owned association and timestamp |
 | status | answered, insufficient_evidence or conflicting_evidence |
 | answer | Human-readable summary, subject to evidence validation |
@@ -35,7 +35,7 @@ The frontend submits patient_id and a staff question. The backend retrieves fict
 
 Answered results require at least one claim and source and set insufficient_evidence false. Other statuses set insufficient_evidence true and identify missing information. Conflicting evidence additionally requires at least two sources and pharmacist review. Review-needed packets include reasons; non-review packets have an empty reason list.
 
-Every claim source ID must resolve to a unique supplied source. Every returned source must exactly match the server's trusted source registry, not just its ID. Simulated record sources must belong to the requested patient. Unknown IDs, invented URLs, altered excerpts and mismatched patient IDs invalidate the packet. Empty sources are allowed for insufficient evidence with no supported claims. Claims may be empty for a conflict explanation, but both conflicting excerpts remain visible.
+Every claim source ID must resolve to a unique source supplied in the exact patient/question context for this request. The global catalog alone is not an allowlist. Every returned source must belong to the immutable request context and exactly match the server's trusted source registry, not just its ID. Simulated record sources must belong to the requested patient. Unknown IDs, invented URLs, altered excerpts and mismatched patient IDs invalidate the packet. Empty sources are allowed for insufficient evidence with no supported claims. Claims may be empty for a conflict explanation, but both conflicting excerpts remain visible.
 
 Schema validation cannot prove that a claim follows from an excerpt or that the answer contains no extra unsupported statements. Juan's evaluation cases must check entailment and answer-to-claim consistency. Do not describe a schema-valid answer as factually verified solely because it parses.
 
@@ -50,7 +50,7 @@ The included fixture sources are explicitly synthetic. `fixture://` locators ide
 | Case | Expected result |
 | --- | --- |
 | Recorded next-fill question | answered with exact record source |
-| Missing authorization clearance | insufficient evidence and missing-information list |
+| Missing renewal completion evidence | insufficient evidence; pending renewal alone does not trigger pharmacist review |
 | Conflicting reference notes | conflicting evidence, both sources, pharmacist review |
 | Patient ID mismatch or cross-patient citation | Reject with 502 |
 | Unknown source ID or modified source excerpt | Reject with 502 |
@@ -59,3 +59,11 @@ The included fixture sources are explicitly synthetic. `fixture://` locators ide
 | Unsupported clinical conclusion | Limit the answer and require pharmacist review |
 
 Human review and deterministic policy tests are still needed for semantic correctness and clinical escalation. No live-provider accuracy evaluation has been run in B03.
+
+## November 2 review decisions
+
+The backend captures request_id, patient_id, the exact question and the source IDs actually supplied to the model before generation. Validation receives that trusted context separately; it must not choose a different context from model-supplied IDs. fixtures/librarian-contexts.json demonstrates this association, including two different questions for the same patient. Returned IDs must be a subset of that request's sources and metadata must match. An existing unrelated reference is rejected even if it is in the global registry. This does not prove relevance or entailment.
+
+B07/B16 evaluation should include a valid citation with an unsupported claim, extra unsupported statements in answer text, and administrative versus clinical questions. Juan owns evaluation planning. No schema redesign or new model training is introduced here.
+
+Decision pending Charlie: should administrative conflicts require a different escalation path from clinical conflicts? The current schema continues to require pharmacist review for all conflicting_evidence responses until a replacement rule is approved. Pending renewal alone is not a conflict and does not trigger that rule. Provider-specific structured output remains separate from the application response contract.

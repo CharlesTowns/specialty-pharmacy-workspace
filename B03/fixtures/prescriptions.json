@@ -5,23 +5,29 @@
     "medication_label": "Demo Specialty Therapy A (synthetic; not a real drug)",
     "status": "active",
     "refills_remaining": 2,
-    "next_fill_date": "2026-11-02",
+    "next_fill_date": "2027-11-02",
     "review_required": false,
     "is_fictional": true,
-    "updated_at": "2026-10-26T10:00:00Z",
-    "version": 1
+    "updated_at": "2027-10-26T10:00:00Z",
+    "version": 1,
+    "pending_refill_approval": false,
+    "renewal_note": null,
+    "renewal_follow_up_at": null
   },
   {
     "id": "rx_002",
     "patient_id": "pat_002",
     "medication_label": "Demo Specialty Therapy B (synthetic; not a real drug)",
-    "status": "pending_review",
+    "status": "pending_renewal",
     "refills_remaining": 0,
     "next_fill_date": null,
-    "review_required": true,
+    "review_required": false,
     "is_fictional": true,
-    "updated_at": "2026-10-26T10:00:00Z",
-    "version": 1
+    "updated_at": "2027-10-26T10:00:00Z",
+    "version": 1,
+    "pending_refill_approval": true,
+    "renewal_note": "Provider office contacted October 26, 2027; new prescription still awaited. Contact alone does not clear the flag.",
+    "renewal_follow_up_at": "2027-10-29T10:00:00Z"
   },
   {
     "id": "rx_003",
@@ -29,11 +35,14 @@
     "medication_label": "Demo Specialty Therapy C (synthetic; not a real drug)",
     "status": "active",
     "refills_remaining": 1,
-    "next_fill_date": "2026-11-03",
+    "next_fill_date": "2027-11-03",
     "review_required": false,
     "is_fictional": true,
-    "updated_at": "2026-10-26T10:00:00Z",
-    "version": 1
+    "updated_at": "2027-10-26T10:00:00Z",
+    "version": 1,
+    "pending_refill_approval": false,
+    "renewal_note": null,
+    "renewal_follow_up_at": null
   },
   {
     "id": "rx_004",
@@ -44,7 +53,10 @@
     "next_fill_date": null,
     "review_required": true,
     "is_fictional": true,
-    "updated_at": "2026-10-26T10:00:00Z",
-    "version": 1
+    "updated_at": "2027-10-26T10:00:00Z",
+    "version": 1,
+    "pending_refill_approval": false,
+    "renewal_note": null,
+    "renewal_follow_up_at": null
   }
 ]

@@ -7,7 +7,7 @@ All requirements below are proposed for the mock-first frontend. “Alpha” ide
 | FR01 | Alpha | Persistent fictional-data banner | is_fictional | All | Banner remains visible on all patient views; synthetic therapies and sources are labeled |
 | FR02 | Alpha | Patient list and search | GET /patients; id, display_name, birth_year | S01, S05 | Search is case-insensitive; selecting a result sets one explicit patient context |
 | FR03 | Alpha | Patient summary and related-record scoping | Patient; patient_id on related resources | S02, S05 | Switching patients clears stale records; null dates read “Not recorded”; missing patient shows not-found |
-| FR04 | Alpha | Prescription status | Prescription status, refills_remaining, review_required | S01–S04 | Zero refills displays as zero; hold/pending states use text; review flag is visible |
+| FR04 | Alpha | Prescription status | Prescription status, refills_remaining, review_required, pending_refill_approval | S01–S04 | Zero refills displays as zero; hold/pending states use text; renewal and pharmacist-review flags are separately labeled |
 | FR05 | Alpha | Follow-up queue | FollowUpTask; due_at, priority, assigned_role | S01, S03 | Task order and due time are understandable; keyboard users can open each task |
 | FR06 | Alpha | Loading, empty, partial and error states | Per-resource requests and Error | S02, S05, S06 | A failed shipment request leaves successful patient and prescription sections visible |
 | FR07 | Proposed alpha | Manual follow-up status changes | PATCH /follow-up-tasks/{id}; expected_version | S01, S03, S07 | Disable duplicate submit; update only on success; show 409 without overwriting newer state |
@@ -18,6 +18,7 @@ All requirements below are proposed for the mock-first frontend. “Alpha” ide
 | FR12 | Alpha | Safe service separation | WorkspaceService | S01, S04, S06 | Records load without provider availability; librarian queries cannot mutate clinical or shipment state |
 | FR13 | Alpha | Consistent time display | UTC timestamps, date-only fields | All | Timestamp includes display timezone; date-only values are not shifted by timezone conversion |
 | FR14 | Alpha | Pagination | items, next_cursor | S01 | Load-more appends without duplicate IDs; changing search resets pagination; empty page stops when cursor is null |
+| FR15 | Alpha | Read-only renewal information | pending_refill_approval, renewal_note, renewal_follow_up_at | S02 | Provider contact keeps the flag active; note and follow-up time display from fixtures; no editing or scheduling is added |
 
 ## B05 handoff
 

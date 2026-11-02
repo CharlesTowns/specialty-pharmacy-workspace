@@ -1,6 +1,6 @@
 # Proposed REST API contracts
 
-Version 0.1.0. Machine-readable source: `../contracts/openapi.json`. Base URL for local development: `http://localhost:8000/api/v1`. This contract is a proposal; no server is included.
+Version 0.1.1. Machine-readable source: `../contracts/openapi.json`. Base URL for local development: `http://localhost:8000/api/v1`. This contract is a proposal; no server is included.
 
 ## Endpoints
 
@@ -29,7 +29,7 @@ Body example: `{ "status": "in_progress", "expected_version": 1 }`. Allowed tran
 
 ## Librarian behavior
 
-Backend retrieves the selected patient's records programmatically and supplies selected references. The client cannot provide trusted sources or arbitrary retrieval instructions. An answered, insufficient-evidence or conflicting-evidence result returns 200; these are domain outcomes. Unknown patient returns 404. Provider timeout/unavailability returns 503; malformed or unsafe output returns 502. The backend uses the common error envelope rather than exposing raw provider text. No streaming is proposed for v0.1.0. The query route has no domain write side effects.
+Backend retrieves the selected patient's records programmatically and supplies selected references. The client cannot provide trusted sources or arbitrary retrieval instructions. An answered, insufficient-evidence or conflicting-evidence result returns 200; these are domain outcomes. Unknown patient returns 404. Provider timeout/unavailability returns 503; malformed or unsafe output returns 502. The backend uses the common error envelope rather than exposing raw provider text. No streaming is proposed for v0.1.1. The query route has no domain write side effects.
 
 ## Errors
 
@@ -47,3 +47,9 @@ Backend retrieves the selected patient's records programmatically and supplies s
 ## Consistency rules beyond schema
 
 All related patient IDs and prescription IDs must exist and agree. A completed task requires completed_at, and other statuses require null. Delivered shipments require delivered_at; other statuses require null. No automatic release, dispensing, shipment booking or pharmacist approval endpoint exists. Runtime validation must enforce librarian source membership and patient scoping as described in AI_LIBRARIAN.md.
+
+## Renewal display contract
+
+Prescription now requires pending_refill_approval:boolean, renewal_note:string|null and renewal_follow_up_at:date-time|null, and accepts status pending_renewal. pending_refill_approval describes waiting for a new provider prescription and completion of patient contact to coordinate delivery. It is independent of clinical review_required. The S02 fixture has the renewal flag true and review_required false. When the renewal flag is true, this prototype requires status pending_renewal, a nonempty note and a follow-up timestamp; pending_renewal also requires the flag true. A false flag permits retained historical notes and dates or null values. No completion transition is inferred from an elapsed date.
+
+The source workflow retains the flag after provider contact and clears it only after both prescription receipt and patient delivery coordination. This prototype only displays supplied state; it implements no renewal mutation, scheduler or automatic flag clearing. The optional task PATCH proposal does not alter renewal state and remains outside the initial read-only scope.

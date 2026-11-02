@@ -1,8 +1,8 @@
 # B03 Fictional scenarios and proposed interface contracts
 
-Version 0.1.0 · October 26, 2026 · Authoring owner: Joshua, Interface Designer
+Version 0.1.1 · November 2, 2026 · Authoring owner: Joshua, Interface Designer
 
-B03 is newly authored in this workspace at Joshua's request. It is ready for team review, not approved or implemented. It does not claim to reproduce any inaccessible prior files.
+B03 defines the proposed scenarios and interface contracts. It is ready for team review, not approved or implemented. It does not claim to reproduce any inaccessible prior files.
 
 ## Contents
 
@@ -26,4 +26,8 @@ Read the scenarios and requirements first. Use the fixture arrays as mock data; 
 
 Run `python3 validation/validate.py` from this folder after installing the development requirements in `validation/requirements.txt`. Run TypeScript with `tsc -p types/tsconfig.json`. See `validation/RESULTS.md` for the exact checks completed for this version.
 
-Charlie reviews architecture and resource contracts; Juan reviews integration, output validation and provider capability; Joshua reviews scenarios and UI coverage. These are proposed review responsibilities. No GitHub repository has been modified.
+Charlie reviews architecture and resource contracts; Juan reviews integration, output validation and provider capability; Joshua reviews scenarios and UI coverage. These are proposed review responsibilities. B03 is submitted in PR 1; approval remains pending.
+
+## Review revision
+
+Version 0.1.1 adds read-only renewal status, notes and follow-up dates; shifts fictional activities to 2027; and validates AI sources against the exact request context. See docs/REVIEW_CHECKLIST.md for the outstanding escalation decision.

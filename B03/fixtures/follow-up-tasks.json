@@ -7,26 +7,26 @@
     "reason": "refill",
     "status": "open",
     "priority": "routine",
-    "due_at": "2026-10-28T12:00:00Z",
+    "due_at": "2027-10-28T12:00:00Z",
     "assigned_role": "technician",
     "completed_at": null,
     "is_fictional": true,
-    "updated_at": "2026-10-26T10:00:00Z",
+    "updated_at": "2027-10-26T10:00:00Z",
     "version": 1
   },
   {
     "id": "task_002",
     "patient_id": "pat_002",
     "prescription_id": "rx_002",
-    "title": "Obtain missing authorization record",
+    "title": "Follow up with provider for new prescription",
     "reason": "missing_information",
     "status": "open",
     "priority": "routine",
-    "due_at": "2026-10-29T12:00:00Z",
-    "assigned_role": "pharmacist",
+    "due_at": "2027-10-29T10:00:00Z",
+    "assigned_role": "technician",
     "completed_at": null,
     "is_fictional": true,
-    "updated_at": "2026-10-26T10:00:00Z",
+    "updated_at": "2027-10-26T10:00:00Z",
     "version": 1
   },
   {
@@ -37,11 +37,11 @@
     "reason": "shipment_exception",
     "status": "open",
     "priority": "high",
-    "due_at": "2026-10-30T12:00:00Z",
+    "due_at": "2027-10-30T12:00:00Z",
     "assigned_role": "technician",
     "completed_at": null,
     "is_fictional": true,
-    "updated_at": "2026-10-26T10:00:00Z",
+    "updated_at": "2027-10-26T10:00:00Z",
     "version": 1
   },
   {
@@ -52,11 +52,11 @@
     "reason": "pharmacist_review",
     "status": "open",
     "priority": "high",
-    "due_at": "2026-10-31T12:00:00Z",
+    "due_at": "2027-10-31T12:00:00Z",
     "assigned_role": "pharmacist",
     "completed_at": null,
     "is_fictional": true,
-    "updated_at": "2026-10-26T10:00:00Z",
+    "updated_at": "2027-10-26T10:00:00Z",
     "version": 1
   }
 ]

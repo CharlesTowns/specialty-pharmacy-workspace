@@ -5,8 +5,8 @@
     "title": "Avery prescription snapshot",
     "locator": "fixture://prescriptions/rx_001",
     "record_id": "rx_001",
-    "excerpt": "Status active; next fill date 2026-11-02; refills remaining 2.",
-    "retrieved_at": "2026-10-26T10:00:00Z",
+    "excerpt": "Status active; next fill date 2027-11-02; refills remaining 2.",
+    "retrieved_at": "2027-10-26T10:00:00Z",
     "is_fictional": true
   },
   {
@@ -16,7 +16,7 @@
     "locator": "fixture://references/ref_001",
     "record_id": null,
     "excerpt": "Demo workflow status: awaiting review.",
-    "retrieved_at": "2026-10-26T10:00:00Z",
+    "retrieved_at": "2027-10-26T10:00:00Z",
     "is_fictional": true
   },
   {
@@ -26,7 +26,17 @@
     "locator": "fixture://references/ref_002",
     "record_id": null,
     "excerpt": "Demo workflow status: review recorded as complete.",
-    "retrieved_at": "2026-10-26T10:00:00Z",
+    "retrieved_at": "2027-10-26T10:00:00Z",
+    "is_fictional": true
+  },
+  {
+    "id": "src_004",
+    "kind": "synthetic_reference",
+    "title": "Unrelated synthetic reference",
+    "locator": "fixture://references/ref_003",
+    "record_id": null,
+    "excerpt": "Demo portal operating hours are 09:00 to 17:00.",
+    "retrieved_at": "2027-10-26T10:00:00Z",
     "is_fictional": true
   }
 ]

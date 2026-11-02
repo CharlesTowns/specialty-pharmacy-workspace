@@ -29,7 +29,7 @@
         "birth_year": {
           "type": "integer",
           "minimum": 1900,
-          "maximum": 2026
+          "maximum": 2027
         },
         "preferred_contact": {
           "type": "string",
@@ -75,7 +75,10 @@
         "review_required",
         "is_fictional",
         "updated_at",
-        "version"
+        "version",
+        "pending_refill_approval",
+        "renewal_note",
+        "renewal_follow_up_at"
       ],
       "properties": {
         "id": {
@@ -96,7 +99,8 @@
             "pending_review",
             "active",
             "on_hold",
-            "discontinued"
+            "discontinued",
+            "pending_renewal"
           ]
         },
         "refills_remaining": {
@@ -127,8 +131,75 @@
         "version": {
           "type": "integer",
           "minimum": 1
+        },
+        "pending_refill_approval": {
+          "type": "boolean"
+        },
+        "renewal_note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "renewal_follow_up_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "pending_refill_approval": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "status": {
+                "const": "pending_renewal"
+              },
+              "renewal_note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "renewal_follow_up_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pending_renewal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pending_refill_approval": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
     },
     "FollowUpTask": {
       "type": "object",
@@ -445,7 +516,7 @@
       ],
       "properties": {
         "schema_version": {
-          "const": "0.1.0"
+          "const": "0.1.1"
         },
         "request_id": {
           "type": "string",

@@ -1,6 +1,6 @@
 # Fictional patient scenarios
 
-Use a fixed demonstration clock of October 26, 2026 at 10:00 UTC. Dates are fixture values, not course deadlines. Each scenario describes software behavior, not clinical guidance.
+Use a fixed demonstration clock of October 26, 2027 at 10:00 UTC. Dates are fixture values, not course deadlines. Each scenario describes software behavior, not clinical guidance.
 
 ## S01 Routine refill preparation
 
@@ -10,13 +10,15 @@ Staff select Avery from the patient list, inspect the prescription, and open the
 
 Expected outcome: related records remain tied to Avery, the answer cites the record, and no shipment or prescription changes occur from asking a question. Requirements: FR01–FR07, FR09, FR12.
 
-## S02 Missing authorization information
+## S02 Pending prescription renewal
 
-Blair Example (`pat_002`, born 1986) prefers phone contact. Prescription `rx_002` is pending review, has zero refills recorded, and has no next fill date. `task_002` asks a pharmacist to obtain missing authorization information. No shipment exists.
+Blair Example (`pat_002`, born 1986) prefers phone contact. Prescription `rx_002` has status pending_renewal, zero refills and no next fill date. Its pending_refill_approval flag is true, independently of review_required, which is false. The renewal_note records provider-office contact on October 26, 2027. renewal_follow_up_at and the simulated technician task `task_002` are October 29, 2027 at 10:00 UTC, three days after the demonstration clock. No shipment exists.
 
-Staff inspect the patient and ask whether authorization has cleared. The librarian returns insufficient evidence, identifies the missing clearance record, and displays pharmacist review required. The absent next-fill date appears as “Not recorded,” not a guessed date. The shipment section says no shipments are recorded. Staff cannot interpret missing evidence as a denial or clearance.
+Staff inspect the pending status, note and follow-up date. Calling the provider does not clear the flag: a new prescription is still awaited. Once the new prescription is received and the patient has been contacted to coordinate delivery, the flag can be cleared in the source workflow. Receipt alone does not satisfy both conditions. The prototype displays these facts from simulated data; it does not add editing, scheduling, automatic reminders or an endpoint to clear this flag. Three days is the scenario example, not a universal scheduling rule.
 
-Expected outcome: the UI distinguishes missing records from a service outage and from negative evidence. Requirements: FR03, FR04, FR06, FR08–FR10.
+The librarian question asks whether both milestones are established. The supplied context lacks evidence of completion, so the answer indicates insufficient evidence with no automatic pharmacist-review flag. Missing administrative information and pending renewal are distinct from clinical pharmacist review. Null dates display as “Not recorded.”
+
+Expected outcome: pending renewal persists after provider contact; note and follow-up date are visible; no clinical clearance is implied. Requirements: FR03, FR04, FR06, FR08–FR10, FR15.
 
 ## S03 Delayed shipment
 
@@ -28,7 +30,7 @@ Expected outcome: shipment context and the staff follow-up are visible together;
 
 ## S04 Conflicting evidence and pharmacist review
 
-Drew Fictional (`pat_004`, born 1992) has held prescription `rx_004`, zero refills and no next-fill date. High-priority pharmacist task `task_004` is due October 31 at 12:00 UTC. Two synthetic workflow notes disagree on review completion. These notes are test inputs only, not clinical sources.
+Drew Fictional (`pat_004`, born 1992) has held prescription `rx_004`, zero refills and no next-fill date. High-priority pharmacist task `task_004` is due October 31 at 12:00 UTC. Two synthetic workflow notes disagree on review completion. These notes are test inputs only, not clinical sources. The current conflict-to-pharmacist rule is retained provisionally while Charlie decides how administrative and clinical conflicts should differ.
 
 Staff open the librarian's conflicting-evidence example. The panel shows both source excerpts, identifies the missing authoritative status, and displays pharmacist review required. The model cannot clear the hold or choose the more favorable source. Existing review flags must not be cleared by an AI-generated false flag.
 

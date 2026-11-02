@@ -45,6 +45,11 @@
     "sha256": "c6560708d4e2e314cbf3b7ccfc5df2ce8bae49cd8d66e397259eed47fe8a1abe"
   },
   {
+    "path": "docs/SPECIFICATION_REVIEW.md",
+    "bytes": 10332,
+    "sha256": "30593a25419fb745c7c2ee15d4be81815ce2c64f417ae5925733d62f5966be20"
+  },
+  {
     "path": "fixtures/follow-up-tasks.json",
     "bytes": 1648,
     "sha256": "ce15f7250da8fdcf93f5a9d54e59caf8f5d576f571935f8fed37a5717260f010"

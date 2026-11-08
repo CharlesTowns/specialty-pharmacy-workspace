@@ -1,0 +1,30 @@
+[
+  {
+    "id": "shp_001",
+    "patient_id": "pat_001",
+    "prescription_id": "rx_001",
+    "status": "preparing",
+    "carrier_label": "Demo Carrier",
+    "tracking_reference": "DEMO-NOT-TRACKABLE-001",
+    "estimated_delivery_date": "2027-11-04",
+    "delivered_at": null,
+    "exception_note": null,
+    "is_fictional": true,
+    "updated_at": "2027-10-26T10:00:00Z",
+    "version": 1
+  },
+  {
+    "id": "shp_003",
+    "patient_id": "pat_003",
+    "prescription_id": "rx_003",
+    "status": "delayed",
+    "carrier_label": "Demo Carrier",
+    "tracking_reference": "DEMO-NOT-TRACKABLE-003",
+    "estimated_delivery_date": "2027-10-29",
+    "delivered_at": null,
+    "exception_note": "Simulated sorting delay; revised estimate is unconfirmed.",
+    "is_fictional": true,
+    "updated_at": "2027-10-26T10:00:00Z",
+    "version": 1
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "PROVIDER_UNAVAILABLE",
+    "message": "The librarian is temporarily unavailable. Patient records remain accessible.",
+    "request_id": "req_004",
+    "retryable": true
+  }
+}

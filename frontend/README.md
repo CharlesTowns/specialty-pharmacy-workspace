@@ -45,3 +45,9 @@ Follow-up queues, librarian answers, authoritative references, backend endpoints
 Each prescription has an associated shipment panel, beside it on wide screens and below it on smaller screens. Shipment retrieval is scoped by patient, then filtered by both patient and prescription ID across all response pages. Loading, empty, error and retry states are independent of the prescription card. Late responses are discarded on patient changes. No carrier links or live tracking calls are made.
 
 The panel follows Charlie’s compact layout: simulated badge, patient/Rx/shipment IDs, carrier, tracking reference, status, estimated or actual delivery, exception note and last update. Estimates are explicitly not guaranteed. Delivered timestamps replace estimates when status is delivered. B03 currently contains preparing and delayed records only; delivered rendering is covered using a test-only response. The screenshot’s `rx_006`/`shp_006` records are not added or implied to exist.
+
+## CI and integration acceptance
+
+The proposed `.github/workflows/frontend-validation.yml` runs `npm ci`, `npm test`, and `npm run build` on pull requests targeting `main` or the dashboard integration branch (`feature/patient-prescription-dashboard`), pushes to `main` or the CI follow-up branch, and manual dispatch. It uses Node 24, read-only repository permissions, npm caching keyed by the frontend lockfile, and a ten-minute timeout. It complements the separate B03 validation workflow proposed in PR #4. No backend, carrier or model calls are made.
+
+Use [the demo and integration checklist](docs/DEMO_CHECKLIST.md) to review the five fixture scenarios, keyboard/mobile behavior and eventual HTTP adapter. Record fixture-mode and backend-mode results separately. The workflow must be committed and pushed before GitHub can run it; making it a required status check is a separate team decision.

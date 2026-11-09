@@ -1,0 +1,47 @@
+# Patient, prescription, and shipment dashboard
+
+Local, read-only React/TypeScript frontend for the B03 fictional records. It imports the existing patient, prescription, and shipment fixtures directly; it does not maintain a second dataset or call a backend, model, or pharmacy system.
+
+## Run
+
+Use Node.js 22.13+ within version 22, or Node.js 24+ and npm. From this directory:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite (normally http://127.0.0.1:5173).
+
+```sh
+npm test
+npm run build
+```
+
+The build runs strict TypeScript checking before writing ignored output to `dist/`. Tests cover selection, search, empty results, renewal/review separation, delayed cross-patient responses, errors/retries, pagination and adapter scoping. Existing B03 validation remains separate: `python3 B03/validation/validate.py` from the repository root with its documented dependencies installed.
+
+## Implementation boundary
+
+`src/services/fixtureWorkspaceService.ts` implements a typed `Pick<WorkspaceService>` of the six patient/prescription/shipment read methods. It supports B03 list envelopes, filtering, pagination and 404/422 failures; a short simulated delay makes loading states visible. Fixture schemas remain owned by B03's validator. UI components consume the service through an injectable prop, so a later HTTP adapter can use the same signatures. No unimplemented mutation/AI methods are presented as working services.
+
+Patient workspaces and search-result components are keyed by their context. Effects discard results after unmount, including out-of-order responses for previous patients and searches. A prescription error preserves the loaded patient summary. Search does not silently change the selected patient.
+
+All dates are fixture dates, not current clinical dates. Date-only fill dates use UTC formatting without local-day shifts. Timestamps display an explicit UTC timezone. The fixed demonstration clock is October 26, 2027, 10:00 UTC; elapsed dates never clear renewal flags.
+
+## Manual acceptance
+
+- Avery: `rx_001`, two refills, November 2, 2027 next fill; preparing shipment `shp_001`, with a November 4 estimate and nonfunctional tracking reference.
+- Blair: zero refills, no next fill, pending renewal, provider-contact note and October 29 follow-up; pharmacist review is not flagged.
+- Casey: delayed shipment `shp_003` linked to `rx_003`; the exception note preserves the unconfirmed estimate.
+- Drew: held prescription with pharmacist review required; no linked shipment.
+- Emery: no prescriptions; nothing remains from the previously selected patient.
+- Search names with mixed case; try an unmatched name and clear the search.
+- Use keyboard navigation and a narrow viewport; selected patient buttons expose their pressed state.
+
+Follow-up queues, librarian answers, authoritative references, backend endpoints, persistence and authentication are outside this slice. This local demonstration is not a production pharmacy application.
+
+## Shipment panel
+
+Each prescription has an associated shipment panel, beside it on wide screens and below it on smaller screens. Shipment retrieval is scoped by patient, then filtered by both patient and prescription ID across all response pages. Loading, empty, error and retry states are independent of the prescription card. Late responses are discarded on patient changes. No carrier links or live tracking calls are made.
+
+The panel follows Charlie’s compact layout: simulated badge, patient/Rx/shipment IDs, carrier, tracking reference, status, estimated or actual delivery, exception note and last update. Estimates are explicitly not guaranteed. Delivered timestamps replace estimates when status is delivered. B03 currently contains preparing and delayed records only; delivered rendering is covered using a test-only response. The screenshot’s `rx_006`/`shp_006` records are not added or implied to exist.

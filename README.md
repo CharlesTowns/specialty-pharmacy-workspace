@@ -18,9 +18,10 @@ references, with supporting sources displayed.
 - Project proposal approved.
 - Requirements and backlog refinement underway.
 - Shared repository established.
-- Joshua reports the B03 scenarios and interface proposal package
-  completed; upload and team review are pending.
-- Application implementation and live AI integration are pending.
+- B03 scenarios, fixtures, and proposed interface contracts are included.
+- A local React/TypeScript patient, prescription, and shipment dashboard is available in
+  `frontend/`, using the existing B03 fixtures through a read-only mock adapter.
+- Backend, database, and live AI integration are pending.
 
 Documentation and interfaces remain subject to team review.
 
@@ -117,7 +118,7 @@ These are planning targets and will be reviewed against actual progress.
 
 ## Next Steps
 
-1. Upload and review Joshua’s B03 package.
+1. Review and agree on the included B03 contracts.
 2. Resolve open scope and API-contract questions.
 3. Review medication examples and fictional workflow scenarios.
 4. Select the first simulated service to connect end to end.
@@ -125,5 +126,16 @@ These are planning targets and will be reviewed against actual progress.
 
 ## Running the Application
 
-Setup instructions will be added as the frontend, backend, and database
-are implemented. The repository does not yet provide a runnable application.
+The local frontend uses fictional patient, prescription, and shipment fixtures. With
+Node.js 22.13+ within version 22, or Node.js 24+ and npm:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. Run `npm test` for frontend behavior checks
+and `npm run build` for strict type checking and a production build. See
+[frontend/README.md](frontend/README.md) for scope, architecture, and acceptance
+cases. No backend or live pharmacy/model connection is required or included.

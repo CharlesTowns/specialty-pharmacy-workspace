@@ -1,0 +1,77 @@
+# Dashboard acceptance and integration checklist
+
+Use this checklist for the fixture dashboard and repeat it after connecting Juan's HTTP adapter. A passing fixture run does not establish that the backend works. Use fictional records only; the fixed demonstration clock is October 26, 2027 at 10:00 UTC.
+
+## Run record
+
+Copy these fields into the review or test notes for each run. Unchecked items are not claims of completed testing.
+
+- Commit / branch:
+- Reviewer / date:
+- Mode: fixture adapter / HTTP adapter
+- Backend revision and base URL, if applicable:
+- Browser and viewport:
+- Outcome and issue links:
+
+## Start the demonstration
+
+From `frontend/`, run `npm ci`, `npm test`, `npm run build`, then `npm run dev`. Open the URL printed by Vite. The default adapter reads B03 fixtures; it does not contact a backend or carrier.
+
+- [ ] The fictional-data banner is visible, including while scrolling.
+- [ ] No patient is selected initially; the workspace asks the user to select one.
+- [ ] Search for `aVeRy` and for a name with leading/trailing spaces. Avery is found.
+- [ ] Search for an unmatched name, verify the empty directory message, then clear the search.
+- [ ] Changing search alone does not silently switch the selected patient.
+
+## Five-patient walkthrough
+
+| Patient | Prescription expectation | Shipment expectation |
+| --- | --- | --- |
+| Avery Demo (`pat_001`) | `rx_001`, active, 2 refills, next fill November 2, 2027; renewal not pending and pharmacist review not flagged | `shp_001`, preparing, Demo Carrier, `DEMO-NOT-TRACKABLE-001`, November 4 estimate labeled not guaranteed |
+| Blair Example (`pat_002`) | `rx_002`, pending renewal, 0 refills, next fill “Not recorded”; provider-contact note and October 29, 2027 10:00 UTC follow-up; pharmacist review not flagged | No shipment recorded for this prescription |
+| Casey Sample (`pat_003`) | `rx_003`, active, 1 refill, next fill November 3, 2027 | `shp_003`, delayed; October 29 estimate and exact exception note: “Simulated sorting delay; revised estimate is unconfirmed.” |
+| Drew Fictional (`pat_004`) | `rx_004`, on hold, 0 refills, no next fill; pharmacist review required; renewal not pending | No shipment recorded for this prescription |
+| Emery Test (`pat_005`) | No prescriptions recorded; no previous patient's prescription remains | No prescription-linked shipment panel is rendered |
+
+- [ ] Verify each row against the displayed record IDs and values.
+- [ ] Select Avery, then Emery; Avery's records disappear immediately.
+- [ ] Select Casey, then Blair; Casey's tracking reference and delay note disappear.
+- [ ] Tracking references are plain text, not real carrier links.
+- [ ] Date-only values do not shift with the device timezone; timestamps explicitly show UTC.
+- [ ] Provider contact is not presented as completed renewal or clinical clearance.
+
+There is no delivered shipment in the existing fixtures. Delivered-time rendering is covered by a test-only response in `src/test/shipments.test.tsx`; do not claim `rx_006` or `shp_006` exists in the demo.
+
+## Keyboard and layout review
+
+- [ ] Use Tab and Shift+Tab through the page; focus remains visible and follows a logical order.
+- [ ] Use the skip link to reach the patient workspace.
+- [ ] Select patients with keyboard controls; the selected button exposes its pressed state.
+- [ ] At a narrow mobile viewport, there is no horizontal page overflow and every patient remains reachable in the directory.
+- [ ] On wide screens, shipment details fit beside their prescription; on smaller screens they stack without clipped content.
+- [ ] At 200% browser zoom, labels, tracking references, notes and retry controls remain readable and usable.
+- [ ] Status and review indicators remain understandable without relying on color.
+
+## Failure and backend integration review
+
+The default fixture adapter does not provide interactive fault switches. Existing automated tests inject service failures and delayed promises. For HTTP-mode manual checks, use a controlled local backend failure/delay or browser request blocking; do not disrupt a shared service.
+
+- [ ] Confirm backend startup instructions, base URL and development proxy/CORS configuration.
+- [ ] Confirm the app is using the HTTP adapter; observe actual patient, prescription and shipment requests in browser network tools.
+- [ ] Confirm list envelopes contain `items` and `next_cursor`; patient filters and search match B03.
+- [ ] Verify pagination with enough test records to span more than one page. No duplicate records appear, and search changes reset the directory pagination.
+- [ ] Delay a response, switch patients, then allow it to finish. The old response cannot populate the new workspace.
+- [ ] A patient-directory failure offers retry; it is not shown as an empty directory.
+- [ ] A prescription failure preserves the patient summary and offers retry.
+- [ ] A shipment failure preserves prescription details and offers retry; it is not shown as “No shipment recorded.”
+- [ ] Restore service availability and confirm retries recover.
+- [ ] An unknown single-record patient returns the agreed 404 error, distinct from a known patient with empty related records.
+- [ ] Backend relationship validation rejects a shipment whose prescription belongs to another patient. UI filtering is not a substitute for backend enforcement.
+
+## Automated evidence
+
+Run `npm test` and `npm run build` from `frontend/`. The proposed `Frontend tests and build` GitHub Actions job runs those commands after `npm ci`, using Node 24 and the committed lockfile. It complements Charlie's separate B03 workflow; it does not replace schema/fixture validation.
+
+The frontend suite currently covers selection, search, renewal/review separation, empty results, patient/request failures, retries, stale responses, pagination, shipment association and delivered rendering. It does not establish backend correctness, full accessibility conformance, clinical accuracy or live carrier/model behavior.
+
+Before declaring integration complete, record the HTTP-mode checklist results and link the corresponding CI run. Required status checks are a separate repository-settings decision for Charlie; this workflow does not configure branch protection.

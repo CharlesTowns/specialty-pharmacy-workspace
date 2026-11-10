@@ -1,7 +1,11 @@
-﻿import os
+import os
 from getpass import getpass
 
 from sqlalchemy import URL
+
+
+class DatabaseConfigurationError(RuntimeError):
+    """Database configuration is missing or invalid."""
 
 
 def get_database_url(prompt_for_password=False):
@@ -11,7 +15,7 @@ def get_database_url(prompt_for_password=False):
         password = getpass("Enter pharmacy_app database password: ")
 
     if not password:
-        raise RuntimeError(
+        raise DatabaseConfigurationError(
             "PHARMACY_DB_PASSWORD must be configured"
         )
 

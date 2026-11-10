@@ -1,4 +1,4 @@
-﻿from datetime import date, datetime
+from datetime import date, datetime
 
 from sqlalchemy import (
     Boolean,
@@ -94,6 +94,17 @@ class Prescription(Base):
             "patient_id", "id", name="uq_prescriptions_patient_id"
         ),
         CheckConstraint(
+            "pending_refill_approval = (status = 'pending_renewal')",
+            name="ck_prescriptions_renewal_status",
+        ),
+        CheckConstraint(
+            "NOT pending_refill_approval OR "
+            "(renewal_note IS NOT NULL AND "
+            "char_length(renewal_note) >= 1 AND "
+            "renewal_follow_up_at IS NOT NULL)",
+            name="ck_prescriptions_pending_evidence",
+        ),
+        CheckConstraint(
             "id ~ '^[a-z]+_[0-9]{3}$'",
             name="ck_prescriptions_id",
         ),
@@ -148,6 +159,11 @@ class Shipment(Base):
     version: Mapped[int] = mapped_column(Integer, nullable=False)
 
     __table_args__ = (
+        CheckConstraint(
+            "(status = 'delivered' AND delivered_at IS NOT NULL) OR "
+            "(status <> 'delivered' AND delivered_at IS NULL)",
+            name="ck_shipments_delivery_timestamp",
+        ),
         ForeignKeyConstraint(
             ["patient_id", "prescription_id"],
             ["prescriptions.patient_id", "prescriptions.id"],

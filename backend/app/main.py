@@ -314,3 +314,112 @@ async def handle_database_configuration_exception(
             retryable=False,
         ),
     )
+
+
+
+# Staff-facing AI Librarian: B03 v0.1.1.
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+from jsonschema import FormatChecker, validate as validate_jsonschema
+from jsonschema.exceptions import ValidationError as SchemaValidationError
+
+from backend.app.groq_adapter import (
+    InvalidModelOutput,
+    ProviderConfigurationError,
+    ProviderUnavailable,
+)
+from backend.app.librarian_orchestrator import build_librarian_response
+from backend.app.librarian_service import (
+    RetrievalIntegrityError,
+    UnknownPatient,
+    UnsupportedClaim,
+)
+
+
+_librarian_spec = json.loads(
+    (FIXTURES.parent / "contracts" / "openapi.json")
+    .read_text(encoding="utf-8-sig")
+)
+
+_librarian_response_schema = {
+    "$ref": "#/components/schemas/LibrarianResponse",
+    "components": _librarian_spec["components"],
+}
+
+
+class LibrarianQueryBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    patient_id: str = Field(
+        pattern=r"^[a-z]+_[0-9]{3}$"
+    )
+    question: str = Field(min_length=1, max_length=2000)
+
+    @field_validator("question")
+    @classmethod
+    def question_must_not_be_blank(cls, value):
+        if not value.strip():
+            raise ValueError("Question must not be blank")
+        return value
+
+
+@app.post("/api/v1/librarian/query")
+def query_librarian(body: LibrarianQueryBody):
+    try:
+        result = build_librarian_response(
+            get_repository(),
+            body.patient_id,
+            body.question,
+        )
+
+        validate_jsonschema(
+            instance=result,
+            schema=_librarian_response_schema,
+            format_checker=FormatChecker(),
+        )
+
+        return result
+
+    except UnknownPatient:
+        raise HTTPException(
+            status_code=404,
+            detail="Patient not found",
+        )
+
+    except RetrievalIntegrityError:
+        return JSONResponse(
+            status_code=503,
+            content=build_error(
+                "SERVICE_UNAVAILABLE",
+                "Required information is temporarily unavailable.",
+                retryable=False,
+            ),
+        )
+
+    except (ProviderConfigurationError, ProviderUnavailable) as exc:
+        retryable = (
+            isinstance(exc, ProviderUnavailable)
+            and exc.retryable
+        )
+
+        return JSONResponse(
+            status_code=503,
+            content=build_error(
+                "PROVIDER_UNAVAILABLE",
+                "The AI provider is temporarily unavailable.",
+                retryable=retryable,
+            ),
+        )
+
+    except (
+        UnsupportedClaim,
+        InvalidModelOutput,
+        SchemaValidationError,
+    ):
+        return JSONResponse(
+            status_code=502,
+            content=build_error(
+                "INVALID_AI_OUTPUT",
+                "The AI response could not be verified.",
+                retryable=False,
+            ),
+        )

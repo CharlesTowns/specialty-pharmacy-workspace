@@ -7,6 +7,8 @@ import {
 import { usePagedResource } from "./usePagedResource";
 import { timestamp } from "./dates";
 import { PrescriptionPanel } from "./components/PrescriptionPanel";
+import { LibrarianPanel } from "./components/LibrarianPanel";
+import type { LibrarianService } from "./services/librarianService";
 
 function PatientResults({
   query,
@@ -84,9 +86,11 @@ function PatientResults({
 function PatientWorkspace({
   patientId,
   service,
+  librarianService,
 }: {
   patientId: string;
   service: PatientWorkspaceService;
+  librarianService?: LibrarianService;
 }) {
   const [patient, setPatient] = useState<Patient | null>(null);
   const [error, setError] = useState<"missing" | "failed" | null>(null);
@@ -165,15 +169,18 @@ function PatientWorkspace({
         </p>
       </section>
       <PrescriptionPanel patientId={patientId} service={service} />
+      <LibrarianPanel key={patientId} patientId={patientId} patientName={patient.display_name} service={librarianService} />
     </>
   );
 }
 export default function App({
   service = fixtureWorkspaceService,
   dataSource = "fixtures",
+  librarianService,
 }: {
   service?: PatientWorkspaceService;
   dataSource?: "http" | "fixtures";
+  librarianService?: LibrarianService;
 }) {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -251,6 +258,7 @@ export default function App({
               key={selectedId}
               patientId={selectedId}
               service={service}
+              librarianService={librarianService}
             />
           ) : (
             <section className="welcome state">

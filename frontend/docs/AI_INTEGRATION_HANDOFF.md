@@ -4,7 +4,7 @@ Prepared November 15, 2026. Review branch: `codex/staff-ai-librarian`, based on 
 
 ## Integrated baseline
 
-The UI review branch contains only the frontend follow-up to dashboard HTTP integration #9 (`1b2260a`). It requires Juan's #10 (`f4a617d`), which includes #8's corrective commit `4bfea51`, for runtime integration. Backend commits are excluded from the UI PR so they remain reviewable in #8/#10. The local `codex/staff-ai-librarian-preview` branch combines these dependencies for testing. The UI follow-up also retains #7's frontend workflow, broadened to run on all PR target branches so stacked integration reviews receive frontend checks. Existing remote PR branches and `main` are unchanged by publishing this follow-up.
+The UI review branch contains only the frontend follow-up to dashboard HTTP integration #9 (`5d09818`, including the patient-isolation correction). It requires Juan's #10 (`f4a617d`), which includes #8's corrective commit `4bfea51`, for runtime integration. Backend commits are excluded from the UI PR so they remain reviewable in #8/#10. The local `codex/staff-ai-librarian-preview` branch combines these dependencies for testing. The UI follow-up also retains #7's frontend workflow, broadened to run on all PR target branches so stacked integration reviews receive frontend checks. Existing remote PR branches and `main` are unchanged by publishing this follow-up.
 
 The frontend changes add a patient-scoped staff AI panel and a POST adapter, without changing backend behavior or B03 contracts. The panel displays answers, claims linked to source cards, excerpts and retrieval metadata, missing evidence, pharmacist-review reasons, limitations, request references, loading/errors and explicit retries. Patient changes clear the question/result and cancel in-flight requests; standalone fixture mode disables AI questions.
 
@@ -13,20 +13,26 @@ The frontend changes add a patient-scoped staff AI panel and a POST adapter, wit
 - Request: `POST /api/v1/librarian/query` with `{ patient_id, question }`; no browser-supplied context, model name or credentials. Question limit is 2,000 characters.
 - Successful responses use B03 `LibrarianResponse` v0.1.1, including non-answer statuses. The UI validates the JSON Schema and date-time formats, patient identity, source ID uniqueness and citation resolution before displaying a response.
 - Backend clinical escalation and missing-evidence paths can return without model access. Supported record questions call Groq through the backend; missing credentials produce `PROVIDER_UNAVAILABLE`.
-- **Contract decision required:** backend database/retrieval failures can return `SERVICE_UNAVAILABLE`, which B03's error enum does not permit. The UI handles it without altering the shared contract. The team should agree whether to extend the enum or change the backend mapping, and update associated contract tests together.
+- **Contract update pending:** Charlie approved adding `SERVICE_UNAVAILABLE` to B03 on November 15 and assigned synchronization of schemas, OpenAPI, TypeScript types, examples and validation tests to Juan across #8/#10. Failed required retrieval must stop AI generation while successful dashboard panels remain usable. The UI already handles this code; this follow-up does not modify the shared contract. Re-review #8 after Juan publishes the synchronized update.
 - This was an interface/integration review, not approval of the entire #10 implementation or verification of hosted-model accuracy.
 
 ## Local validation
 
 These results were obtained on the combined #9 + #10 + UI baseline, not the older backend inherited by the frontend-only review branch.
 
-- Frontend: 49 tests passed; strict TypeScript check and production build passed.
+- Initial frontend baseline: 49 tests passed; strict TypeScript check and production build passed. The November 16 follow-up is recorded below.
 - Backend: 98 passed, 6 skipped in fixture mode. Skips are PostgreSQL constraint tests; one upstream Starlette test-client deprecation warning remains.
 - B03's existing OpenAPI, schema, fixture, relationship and negative-packet validator passed.
 - Automated UI checks cover cited answers, missing/conflicting evidence, pharmacist-review flags, retrying the original question, non-retryable errors, fixture-mode disablement, and patient changes with late answers.
 - Adapter checks cover request shape/configured URL, input limits, all three response fixtures, malformed/schema-invalid responses, wrong-patient responses, unresolved/duplicate sources, provider/service/invalid-output failures, non-JSON/offline failures, timeout and cancellation.
 - Browser through the real Vite proxy and FastAPI fixture backend: Avery's dosing question produced pharmacist escalation; switching to Emery cleared the response/input; asking Emery's next-fill question returned missing evidence and no sources. Panel layout was inspected in the browser.
 - No live Groq call, PostgreSQL UI verification, deployment or GitHub Actions run was performed. Successful model-answer rendering is covered with synthetic responses in frontend tests and mocked-provider backend tests.
+
+## Patient-isolation follow-up — November 16, 2026
+
+Charlie reproduced a wrong-patient prescription displayed under another patient's heading. The fix is committed in #9 (`5d09818`) and carried into #12. Detail responses must match the requested record ID; all prescription/shipment HTTP page items must match the requested patient. Mixed/later pages are rejected as a whole. Patient/prescription components also guard alternate adapters. Valid earlier pages and other successful panels remain available; Retry recovers without accepting the invalid records.
+
+Thirteen added regression cases cover the missing defenses, with eleven failing before the fix and two confirming valid ownership is still accepted. The dashboard suite now has 37 tests and the combined AI frontend suite has 62. Duplicate shipment retrieval, cancelled-shipment wording and latest-shipment/45-day filtering remain separate follow-ups, per Charlie's MVP priorities.
 
 ## Joint test with Juan before Tuesday
 

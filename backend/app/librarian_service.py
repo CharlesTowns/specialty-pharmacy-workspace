@@ -179,6 +179,21 @@ class UnsupportedClaim(ValueError):
     """The generated statement is not proven by trusted evidence."""
 
 
+def _source_resource(source: dict) -> str:
+    """Identify the source by its trusted locator, never an opaque ID prefix."""
+    record_id = source.get("record_id")
+    locator = source.get("locator")
+
+    if not isinstance(record_id, str):
+        raise UnsupportedClaim("Invalid evidence record identifier")
+
+    for resource in SOURCE_FIELDS:
+        if locator == f"simulated://{resource}/{record_id}":
+            return resource
+
+    raise UnsupportedClaim("Unknown evidence resource")
+
+
 def _parse_evidence_fields(excerpt: str) -> dict:
     """Parse fields serialized by collect_patient_sources."""
     if not isinstance(excerpt, str):
@@ -230,9 +245,10 @@ def _supported_facts(source: dict) -> set[str]:
     if fields.get("id") != record_id:
         raise UnsupportedClaim("Evidence record mismatch")
 
+    resource = _source_resource(source)
     facts = set()
 
-    if record_id.startswith("rx_"):
+    if resource == "prescriptions":
         fill_date = fields.get("next_fill_date")
 
         if isinstance(fill_date, str):
@@ -260,7 +276,7 @@ def _supported_facts(source: dict) -> set[str]:
             value = "yes" if review else "no"
             facts.add(f"Pharmacist review required: {value}.")
 
-    elif record_id.startswith("shp_"):
+    elif resource == "shipments":
         status = fields.get("status")
 
         if isinstance(status, str):

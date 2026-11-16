@@ -87,8 +87,14 @@ export function PrescriptionPanel({
   service: PatientWorkspaceService;
 }) {
   const load = useCallback(
-    (cursor?: string) =>
-      service.listPrescriptions({ patient_id: patientId, cursor }),
+    async (cursor?: string) => {
+      const page = await service.listPrescriptions({ patient_id: patientId, cursor });
+      // Alternate adapters must respect the same patient boundary as HTTP.
+      if (page.items.some(rx => rx.patient_id !== patientId)) {
+        throw new Error("Prescription patient mismatch");
+      }
+      return page;
+    },
     [patientId, service],
   );
   const result = usePagedResource(load);

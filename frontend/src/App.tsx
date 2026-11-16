@@ -98,10 +98,13 @@ function PatientWorkspace({
   useEffect(() => {
     let active = true;
     setError(null);
+    setPatient(null);
     service
       .getPatient(patientId)
       .then((record) => {
-        if (active) setPatient(record);
+        if (!active) return;
+        if (record.id !== patientId) throw new Error("Patient identity mismatch");
+        setPatient(record);
       })
       .catch((reason: unknown) => {
         if (active)

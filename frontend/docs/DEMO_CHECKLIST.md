@@ -70,6 +70,10 @@ The standalone fixture adapter does not provide interactive fault switches. Exis
 
 ## Automated evidence
 
+- [ ] Deliberately return another patient's prescription or shipment from a patient-filtered HTTP request. Show a load error, never the mismatched record or an empty-success state. Mixed valid/invalid pages must be rejected as a whole.
+- [ ] Repeat on a later prescription page: previously accepted records remain available, no records from the rejected page appear, and Retry requests that same page.
+- [ ] Return the wrong patient ID from a patient-detail request. Show a patient error and do not load related panels. Correct the response and Retry to recover.
+
 Run `npm test` and `npm run build` from `frontend/`. The proposed `Frontend tests and build` GitHub Actions job runs those commands after `npm ci`, using Node 24 and the committed lockfile. It complements Charlie's separate B03 workflow; it does not replace schema/fixture validation.
 
 The frontend suite currently covers selection, search, renewal/review separation, empty results, patient/request failures, retries, stale responses, pagination, shipment association and delivered rendering. It does not establish backend correctness, full accessibility conformance, clinical accuracy or live carrier/model behavior.
@@ -85,3 +89,11 @@ Branch: `feature/dashboard-http-integration`, based on backend `cfc7398`, with u
 - Real HTTP requests through Vite verified all five patients, their prescription/shipment detail and list routes, patient/prescription associations, and opaque cursor pagination with limit 1.
 - Browser: backend-mode directory loaded; Casey’s delayed shipment rendered; stopping the backend produced a patient error; restarting and Retry restored Avery’s prescription and preparing shipment.
 - Database mode, migrations, deployed hosting, full accessibility review, and GitHub CI for these uncommitted changes were not exercised. Existing automated UI tests cover selection races and the other error/empty states.
+
+## Patient-isolation follow-up — November 16, 2026
+
+- Reproduced the mismatched-record behavior with failing regression tests before the fix.
+- Dashboard branch: 37 frontend tests passed; strict TypeScript and production build passed.
+- HTTP responses reject mismatched patient ownership (including mixed/later pages and missing ownership) and incorrect requested detail IDs. Screen-level patient/prescription checks also cover alternate adapters.
+- UI regression tests verify invalid data is not rendered, valid earlier pages/panels remain available, and Retry recovers. Failures do not silently become empty results or fall back to fixtures.
+- Duplicate shipment retrieval, cancelled-shipment wording and a latest-shipment/45-day display policy remain separate follow-ups; no shipment redesign is included.

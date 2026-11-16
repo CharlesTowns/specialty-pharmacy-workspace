@@ -9,6 +9,7 @@ from backend.app.groq_adapter import generate_draft
 from backend.app.librarian_service import (
     UnsupportedClaim,
     _parse_evidence_fields,
+    _source_resource,
     _supported_facts,
     collect_patient_sources,
     validate_supported_claims,
@@ -24,6 +25,11 @@ CLINICAL_PATTERN = re.compile(
     r"\b(dosage|dose|dosing|double|side effects?|interaction|"
     r"safe to take|stop taking|change medication|"
     r"should (i|the patient)|allergies|treatment advice)\b",
+    re.IGNORECASE,
+)
+# Recognize explicit identifiers without assuming prescription/shipment ID prefixes.
+RECORD_ID_PATTERN = re.compile(
+    r"(?<![a-zA-Z0-9_])([a-z]+_[0-9]+)(?![a-zA-Z0-9_])",
     re.IGNORECASE,
 )
 
@@ -131,7 +137,7 @@ def build_librarian_response(
     review_reasons = []
 
     for source in sources:
-        if source["record_id"].startswith("rx_"):
+        if _source_resource(source) == "prescriptions":
             fields = _parse_evidence_fields(source["excerpt"])
 
             if fields.get("review_required") is True:
@@ -167,9 +173,41 @@ def build_librarian_response(
             review_reasons=review_reasons,
         )
 
+    # Match explicit IDs against the already patient-scoped evidence first.
+    # An unknown or other-patient ID must never fall back to another record.
+    requested_ids = {
+        value.casefold() for value in RECORD_ID_PATTERN.findall(question)
+    }
+    requested_ids.discard(patient_id.casefold())
+
+    if len(requested_ids) > 1:
+        return _response(
+            patient_id,
+            status="insufficient_evidence",
+            answer="The requested record could not be uniquely identified.",
+            missing=["Specify one record identifier for this question."],
+            review_reasons=review_reasons,
+        )
+
+    requested_id = next(iter(requested_ids), None)
+
+    if requested_id and not any(
+        source["record_id"].casefold() == requested_id for source in sources
+    ):
+        return _response(
+            patient_id,
+            status="insufficient_evidence",
+            answer="The requested fact is not recorded.",
+            missing=["The requested record is unavailable for this patient."],
+            review_reasons=review_reasons,
+        )
+
     relevant_sources = []
 
     for source in sources:
+        if requested_id and source["record_id"].casefold() != requested_id:
+            continue
+
         facts = _supported_facts(source)
 
         if any(fact.startswith(prefix) for fact in facts):

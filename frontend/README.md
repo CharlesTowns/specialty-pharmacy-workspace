@@ -38,6 +38,8 @@ The build runs strict TypeScript checking before writing ignored output to `dist
 
 ## Implementation boundary
 
+Patient isolation is checked before display: patient/prescription/shipment detail responses must match the requested record ID, and every prescription or shipment in each HTTP page must belong to the requested patient. A mismatched or missing patient association rejects the whole page through the existing error/Retry UI; valid records from earlier pages and other successful panels remain available. Patient and prescription components also check identity when using alternate adapters. These checks supplement backend ownership enforcement and do not replace full B03 field-schema validation.
+
 `src/services/fixtureWorkspaceService.ts` implements a typed `Pick<WorkspaceService>` of the six patient/prescription/shipment read methods. It supports B03 list envelopes, filtering, pagination and 404/422 failures; a short simulated delay makes loading states visible. Fixture schemas remain owned by B03's validator. UI components consume the service through an injectable prop, and `httpWorkspaceService.ts` implements those same signatures using GET requests, opaque cursors, structured API errors, and a ten-second timeout. Transport/non-JSON errors use a separate error class without invented backend request IDs. Envelope checks are not full runtime B03 schema validation. No unimplemented mutation/AI methods are presented as working services.
 
 Patient workspaces and search-result components are keyed by their context. Effects discard results after unmount, including out-of-order responses for previous patients and searches. A prescription error preserves the loaded patient summary. Search does not silently change the selected patient.

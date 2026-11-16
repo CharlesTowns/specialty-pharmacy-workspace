@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "bytes": 2695,
-    "sha256": "820e4d87ea98a70d7edfdb379688e5bd89494b51cb025f728674266bc8c92ade"
+    "bytes": 3121,
+    "sha256": "7b472263a370d122de2e0aeb4dba50e0d0f6e7a7445029a7ad911af09a69bcb6"
   },
   {
     "path": "contracts/ai-librarian-response.schema.json",
@@ -11,13 +11,13 @@
   },
   {
     "path": "contracts/domain.schema.json",
-    "bytes": 18270,
-    "sha256": "b5ab6d88eaa80b3eb66befc4e41e0f3af9bf0a0915cca58205c241b8028e6155"
+    "bytes": 18309,
+    "sha256": "9e35fff125ca0e9b52e78eaeae055abc65bfdf0afb9eec2772023ac56fe32fc5"
   },
   {
     "path": "contracts/openapi.json",
-    "bytes": 33841,
-    "sha256": "037a9175060e99dca416fa7a3267a3c064a8e4eb14356bb0dee8f30df9710e1c"
+    "bytes": 46363,
+    "sha256": "b8bb26244eb37700ff17f53f6270ba8af54d5c12a14e8929da7da3cf575cd290"
   },
   {
     "path": "docs/AI_LIBRARIAN.md",
@@ -26,8 +26,8 @@
   },
   {
     "path": "docs/API_CONTRACTS.md",
-    "bytes": 6014,
-    "sha256": "99b9ea1300004b3e2d323978d4808ab68768b6d4d53b47366eecd44d87714783"
+    "bytes": 6967,
+    "sha256": "66de98b90d545e1fab3fbbe197d7f9bbe3cf4d06e189d7a9c716628afe52947b"
   },
   {
     "path": "docs/FRONTEND_REQUIREMENTS.md",
@@ -85,6 +85,16 @@
     "sha256": "ecea12b0c17786289936913df84e060aafedb2b6a7f25b5abd410cb73b4ee62d"
   },
   {
+    "path": "fixtures/service-unavailable-nonretryable.json",
+    "bytes": 175,
+    "sha256": "1796c5d25c276e2838bd7764395722fda525a6371a72add903702de7c7c6a753"
+  },
+  {
+    "path": "fixtures/service-unavailable.json",
+    "bytes": 174,
+    "sha256": "102cbc0eec16beeac34d0016fad904c6af52003f6c2e9cf231441cfed02944a0"
+  },
+  {
     "path": "fixtures/shipments.json",
     "bytes": 840,
     "sha256": "a03d689b58ac26770043fe81bb8506d3f066e556956fd8401dfaaa0774e1ada0"
@@ -101,8 +111,8 @@
   },
   {
     "path": "types/contracts.ts",
-    "bytes": 3016,
-    "sha256": "aab9626391d9f006d20c1f9ab1ee04f9674841712a06345db652046d515681f3"
+    "bytes": 3040,
+    "sha256": "6ed11549a271d6dcb22b0011ba6aedb46004d67e904d681531cc9bf3d1a68266"
   },
   {
     "path": "types/service-contract.ts",
@@ -116,8 +126,8 @@
   },
   {
     "path": "validation/RESULTS.md",
-    "bytes": 1997,
-    "sha256": "430eb8da6eb3be343b88e3d77cbfede8e3af67a5d377cfd356f596103ca67be1"
+    "bytes": 3814,
+    "sha256": "c860c2be7335224c741e71917d69636d069661e5818a141904793f0d3ec57d71"
   },
   {
     "path": "validation/requirements.txt",
@@ -126,7 +136,7 @@
   },
   {
     "path": "validation/validate.py",
-    "bytes": 7827,
-    "sha256": "592381812e22d152519c435d876d8d95c405e60c6b76eb8bc7396dffe39137a0"
+    "bytes": 9703,
+    "sha256": "4582db36dea8a66ba63fdfdd422de5f1e9ae1f56b1eb12115557337d58e8b431"
   }
 ]

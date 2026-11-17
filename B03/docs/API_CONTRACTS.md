@@ -29,7 +29,7 @@ Body example: `{ "status": "in_progress", "expected_version": 1 }`. Allowed tran
 
 ## Librarian behavior
 
-Backend retrieves the selected patient's records programmatically and supplies selected references. The client cannot provide trusted sources or arbitrary retrieval instructions. An answered, insufficient-evidence or conflicting-evidence result returns 200; these are domain outcomes. Unknown patient returns 404. Provider timeout/unavailability returns 503; malformed or unsafe output returns 502. The backend uses the common error envelope rather than exposing raw provider text. No streaming is proposed for v0.1.1. The query route has no domain write side effects.
+Backend retrieves the selected patient's records programmatically and supplies selected references. The client cannot provide trusted sources or arbitrary retrieval instructions. An answered, insufficient-evidence or conflicting-evidence result returns 200; these are domain outcomes. Unknown patient returns 404. Required retrieval failure returns 503 SERVICE_UNAVAILABLE and must stop generation. Missing facts in successfully retrieved records may return insufficient_evidence; an unavailable service must not be presented as an empty successful result. Provider timeout/unavailability returns 503 PROVIDER_UNAVAILABLE; malformed or unsafe output returns 502. The backend uses the common error envelope rather than exposing raw provider text. No streaming is proposed for v0.1.1. The query route has no domain write side effects.
 
 ## Errors
 
@@ -40,9 +40,12 @@ Backend retrieves the selected patient's records programmatically and supplies s
 | 409 | VERSION_CONFLICT | Refresh and let staff review the current record |
 | 409 | INVALID_TRANSITION | Explain permitted status flow |
 | 502 | INVALID_AI_OUTPUT | Show librarian failure; preserve record panels |
-| 503 | PROVIDER_UNAVAILABLE | Offer explicit retry |
+| 503 | SERVICE_UNAVAILABLE | Preserve successful dashboard panels; stop generation if required retrieval failed; offer retry only when retryable is true |
+| 503 | PROVIDER_UNAVAILABLE | Preserve record panels; offer explicit retry only when retryable is true |
 
 `Error` includes a safe message, request_id and retryable flag. FastAPI's default validation errors should be normalized to this envelope. `UNAUTHORIZED` and `FORBIDDEN` are reserved error codes; authentication is not designed in this local fictional prototype. Before any hosted deployment, Charlie must specify authentication and role enforcement and extend endpoint responses accordingly. This proposal does not authorize public deployment.
+
+Charlie approved SERVICE_UNAVAILABLE on November 15, 2026. Both retryable and non-retryable examples are included in `fixtures/service-unavailable*.json` and the OpenAPI 503 responses. Transient connection/interface failures may be retryable; missing configuration or invalid retrieval integrity is non-retryable. Messages must not disclose SQL, credentials or internal connection details. This additive error-code extension leaves the librarian response schema_version at 0.1.1.
 
 ## Consistency rules beyond schema
 

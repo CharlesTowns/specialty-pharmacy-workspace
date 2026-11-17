@@ -21,9 +21,18 @@ references, with supporting sources displayed.
 - B03 scenarios, fixtures, and proposed interface contracts are included.
 - A local React/TypeScript patient, prescription, and shipment dashboard is available in
   `frontend/`, using the backend API in fixture mode, with an optional standalone fixture adapter.
-- Backend fixture-mode dashboard and staff-facing AI Librarian integration are available locally. Database-backed UI verification and a live hosted-model end-to-end test remain pending.
+- The combined Alpha candidate includes the dashboard, backend, staff-facing AI Librarian, patient-isolation corrections, and synchronized service-error contract.
+- Juan documented successful PostgreSQL-backed UI acceptance and a live hosted-model request through the UI in the [integration test report](https://github.com/CharlesTowns/specialty-pharmacy-workspace/pull/12#issuecomment-6928908820). These are local test results, not a deployed service.
 
 Documentation and interfaces remain subject to team review.
+
+## Unit 5 Alpha candidate
+
+Use the [`release/unit5-alpha-candidate` branch](https://github.com/CharlesTowns/specialty-pharmacy-workspace/tree/release/unit5-alpha-candidate) for the combined submission candidate. It contains the work from PRs #8, #9, #10, #12 and #13 while those PRs follow their separate review and merge process. It has not been merged into `main`.
+
+The combined local validation passed 134 backend tests and 62 frontend tests, B03 validation, TypeScript checks and the frontend production build. Six PostgreSQL constraint tests are skipped in the default fixture-mode suite; Juan reports running all six successfully against PostgreSQL separately. See the linked integration report for the live Groq request, source citation and UI acceptance results. Candidate-specific automation results are available in [GitHub Actions](https://github.com/CharlesTowns/specialty-pharmacy-workspace/actions?query=branch%3Arelease%2Funit5-alpha-candidate); local results do not replace those checks.
+
+Follow the [frontend setup and AI integration instructions](frontend/README.md) and [PostgreSQL backend instructions](backend/README.md). Provider credentials must be configured privately on the backend. The Alpha supports a bounded set of prescription and shipment record questions using fictional data. Pharmacist-review and missing-evidence messages are demonstrated; authoritative clinical-reference integration is outside this candidate's demonstrated capabilities.
 
 ## Team
 
@@ -47,7 +56,7 @@ All members participate in review, testing, and integration.
 | AI | Hosted language model accessed through the backend |
 | Collaboration | GitHub branches, pull requests, and teammate review |
 
-The model provider and exact model remain subject to feasibility testing.
+The Alpha backend uses GroqCloud's `openai/gpt-oss-20b` model. See the integration report above for the demonstrated local hosted-model request.
 
 ## Initial Scope
 

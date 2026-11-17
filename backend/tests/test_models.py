@@ -1,8 +1,8 @@
-﻿import json
+import json
 from pathlib import Path
 
 import pytest
-from sqlalchemy import Date, DateTime
+from sqlalchemy import CheckConstraint, Date, DateTime
 from sqlalchemy.dialects import postgresql
 from sqlalchemy.schema import CreateTable
 
@@ -89,3 +89,38 @@ def test_postgresql_table_definitions_compile():
             )
         )
         assert f"CREATE TABLE {table.name}" in sql
+
+
+
+@pytest.mark.parametrize(
+    "table_name,constraint_name",
+    [
+        (
+            "prescriptions",
+            "ck_prescriptions_renewal_status",
+        ),
+        (
+            "prescriptions",
+            "ck_prescriptions_pending_evidence",
+        ),
+        (
+            "shipments",
+            "ck_shipments_delivery_timestamp",
+        ),
+    ],
+)
+def test_database_consistency_constraint_declared(
+    table_name, constraint_name
+):
+    table = Base.metadata.tables[table_name]
+
+    constraints = [
+        constraint
+        for constraint in table.constraints
+        if isinstance(constraint, CheckConstraint)
+    ]
+
+    assert any(
+        constraint.name == constraint_name
+        for constraint in constraints
+    ), f"Missing database constraint: {constraint_name}"

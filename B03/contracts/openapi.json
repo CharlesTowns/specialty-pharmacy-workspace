@@ -65,6 +65,38 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Required retrieval unavailable (SERVICE_UNAVAILABLE). Retry only when retryable is true.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "service_unavailable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_005",
+                        "retryable": true
+                      }
+                    }
+                  },
+                  "service_unavailable_nonretryable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_006",
+                        "retryable": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -110,6 +142,38 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required retrieval unavailable (SERVICE_UNAVAILABLE). Retry only when retryable is true.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "service_unavailable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_005",
+                        "retryable": true
+                      }
+                    }
+                  },
+                  "service_unavailable_nonretryable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_006",
+                        "retryable": false
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -171,6 +235,38 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Required retrieval unavailable (SERVICE_UNAVAILABLE). Retry only when retryable is true.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "service_unavailable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_005",
+                        "retryable": true
+                      }
+                    }
+                  },
+                  "service_unavailable_nonretryable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_006",
+                        "retryable": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -216,6 +312,38 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required retrieval unavailable (SERVICE_UNAVAILABLE). Retry only when retryable is true.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "service_unavailable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_005",
+                        "retryable": true
+                      }
+                    }
+                  },
+                  "service_unavailable_nonretryable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_006",
+                        "retryable": false
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -277,6 +405,38 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Required retrieval unavailable (SERVICE_UNAVAILABLE). Retry only when retryable is true.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "service_unavailable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_005",
+                        "retryable": true
+                      }
+                    }
+                  },
+                  "service_unavailable_nonretryable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_006",
+                        "retryable": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -322,6 +482,38 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required retrieval unavailable (SERVICE_UNAVAILABLE). Retry only when retryable is true.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "service_unavailable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_005",
+                        "retryable": true
+                      }
+                    }
+                  },
+                  "service_unavailable_nonretryable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_006",
+                        "retryable": false
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -391,6 +583,38 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Required retrieval unavailable (SERVICE_UNAVAILABLE). Retry only when retryable is true.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "service_unavailable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_005",
+                        "retryable": true
+                      }
+                    }
+                  },
+                  "service_unavailable_nonretryable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_006",
+                        "retryable": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -449,6 +673,38 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Required retrieval unavailable (SERVICE_UNAVAILABLE). Retry only when retryable is true.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "service_unavailable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_005",
+                        "retryable": true
+                      }
+                    }
+                  },
+                  "service_unavailable_nonretryable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_006",
+                        "retryable": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -494,6 +750,38 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Required retrieval unavailable (SERVICE_UNAVAILABLE). Retry only when retryable is true.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "service_unavailable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_005",
+                        "retryable": true
+                      }
+                    }
+                  },
+                  "service_unavailable_nonretryable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_006",
+                        "retryable": false
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -556,11 +844,43 @@
             }
           },
           "503": {
-            "description": "Success",
+            "description": "Required retrieval unavailable (SERVICE_UNAVAILABLE). Retry only when retryable is true. The AI provider may also be unavailable (PROVIDER_UNAVAILABLE). No generation occurs when required retrieval fails.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "service_unavailable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_005",
+                        "retryable": true
+                      }
+                    }
+                  },
+                  "service_unavailable_nonretryable": {
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNAVAILABLE",
+                        "message": "Required information is temporarily unavailable.",
+                        "request_id": "req_006",
+                        "retryable": false
+                      }
+                    }
+                  },
+                  "provider_unavailable": {
+                    "value": {
+                      "error": {
+                        "code": "PROVIDER_UNAVAILABLE",
+                        "message": "The librarian is temporarily unavailable. Patient records remain accessible.",
+                        "request_id": "req_004",
+                        "retryable": true
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1277,6 +1597,7 @@
                   "INVALID_REQUEST",
                   "VERSION_CONFLICT",
                   "INVALID_TRANSITION",
+                  "SERVICE_UNAVAILABLE",
                   "PROVIDER_UNAVAILABLE",
                   "INVALID_AI_OUTPUT",
                   "UNAUTHORIZED",

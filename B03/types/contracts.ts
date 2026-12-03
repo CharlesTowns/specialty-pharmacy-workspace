@@ -17,7 +17,7 @@ export type LibrarianResponse = { schema_version: "0.1.1"; request_id: string; p
 
 export type TaskUpdate = { status: "open" | "in_progress" | "completed"; expected_version: number };
 
-export type Error = { error: { code: "NOT_FOUND" | "INVALID_REQUEST" | "VERSION_CONFLICT" | "INVALID_TRANSITION" | "PROVIDER_UNAVAILABLE" | "INVALID_AI_OUTPUT" | "UNAUTHORIZED" | "FORBIDDEN"; message: string; request_id: string; retryable: boolean } };
+export type Error = { error: { code: "NOT_FOUND" | "INVALID_REQUEST" | "VERSION_CONFLICT" | "INVALID_TRANSITION" | "SERVICE_UNAVAILABLE" | "PROVIDER_UNAVAILABLE" | "INVALID_AI_OUTPUT" | "UNAUTHORIZED" | "FORBIDDEN"; message: string; request_id: string; retryable: boolean } };
 
 export type PatientList = { items: Array<Patient>; next_cursor: string | null };
 

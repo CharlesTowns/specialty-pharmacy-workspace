@@ -31,3 +31,5 @@ Charlie reviews architecture and resource contracts; Juan reviews integration, o
 ## Review revision
 
 Version 0.1.1 adds read-only renewal status, notes and follow-up dates; shifts fictional activities to 2027; and validates AI sources against the exact request context. See docs/REVIEW_CHECKLIST.md for the outstanding escalation decision.
+
+The November 16, 2026 follow-up adds the SERVICE_UNAVAILABLE error code approved by Charlie on November 15. JSON Schema, OpenAPI 503 responses, TypeScript types, retryable/non-retryable examples and validation checks are synchronized. Failed required retrieval stops AI generation while successful dashboard panels stay usable. This additive error extension does not change librarian response fields or their schema_version.

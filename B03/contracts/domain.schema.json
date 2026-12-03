@@ -709,6 +709,7 @@
                 "INVALID_REQUEST",
                 "VERSION_CONFLICT",
                 "INVALID_TRANSITION",
+                "SERVICE_UNAVAILABLE",
                 "PROVIDER_UNAVAILABLE",
                 "INVALID_AI_OUTPUT",
                 "UNAUTHORIZED",

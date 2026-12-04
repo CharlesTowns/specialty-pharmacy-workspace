@@ -1,6 +1,6 @@
 """Validate B03 fixtures, schemas, references and intentionally invalid cases."""
 from pathlib import Path
-import json, copy
+import json, copy, re
 from datetime import datetime, timedelta
 from jsonschema.exceptions import ValidationError
 from jsonschema import Draft202012Validator, FormatChecker
@@ -11,7 +11,8 @@ def check(ok,msg):
  if not ok:raise AssertionError(msg)
 domain=read('contracts/domain.schema.json'); standalone=read('contracts/ai-librarian-response.schema.json')
 Draft202012Validator.check_schema(domain); Draft202012Validator.check_schema(standalone)
-validate(read('contracts/openapi.json'))
+openapi=read('contracts/openapi.json')
+validate(openapi)
 def verify(name,data):
  schema={**domain,'$ref':'#/$defs/'+name}
  Draft202012Validator(schema,format_checker=FormatChecker()).validate(data)
@@ -61,6 +62,32 @@ def semantic(packet, context):
 context_by_id={c['request_id']:c for c in contexts}
 for x in responses:semantic(x,context_by_id[x['request_id']])
 for name,file in [('LibrarianRequest','librarian-request'),('TaskUpdate','task-update'),('Error','provider-error')]:verify(name,read('fixtures/'+file+'.json'))
+# Keep the shared error contract synchronized across JSON Schema, OpenAPI and TS.
+error_schema=domain['$defs']['Error']
+check(error_schema==openapi['components']['schemas']['Error'],'OpenAPI Error schema drift')
+code_union=re.search(r'export type Error =.*?code: ([^;]+);',(R/'types/contracts.ts').read_text(),re.S)
+check(code_union is not None,'TypeScript Error code union missing')
+codes=error_schema['properties']['error']['properties']['code']['enum']
+check(set(re.findall(r'"([A-Z_]+)"',code_union.group(1)))==set(codes),'TypeScript Error code drift')
+check('SERVICE_UNAVAILABLE' in codes,'approved retrieval error missing')
+error_examples=['provider-error','service-unavailable','service-unavailable-nonretryable']
+openapi_error={'$ref':'#/components/schemas/Error','components':openapi['components']}
+for file in error_examples:
+ packet=read('fixtures/'+file+'.json')
+ verify('Error',packet)
+ Draft202012Validator(openapi_error,format_checker=FormatChecker()).validate(packet)
+ for field,value in [('code','UNKNOWN_FAILURE'),('retryable','yes'),('request_id','invalid')]:
+  invalid=copy.deepcopy(packet);invalid['error'][field]=value
+  for schema in [{**domain,'$ref':'#/$defs/Error'},openapi_error]:
+   check(not Draft202012Validator(schema).is_valid(invalid),'accepted invalid error '+field)
+for path,item in openapi['paths'].items():
+ for method,operation in item.items():
+  if method not in ['get','post','patch']:continue
+  response=operation['responses'].get('503')
+  check(response is not None,'503 response missing: '+method+' '+path)
+  content=response['content']['application/json']
+  check(content['schema']=={'$ref':'#/components/schemas/Error'},'503 error reference drift')
+  for example in content['examples'].values():verify('Error',example['value'])
 negative=[]
 def bad(label,index,mutate):
  x=copy.deepcopy(responses[index]);mutate(x)
@@ -110,5 +137,5 @@ for field,value in [('status','active'),('renewal_note',None),('renewal_follow_u
  try:verify('Prescription',invalid)
  except ValidationError:pass
  else:raise AssertionError('accepted invalid renewal '+field)
-print(f'PASS: OpenAPI and JSON schemas; 15 domain records; 4 list envelopes; 4 sources; 3 response fixtures; 3 request/error examples; {len(negative)} invalid librarian packets; cross-patient defense; 4 invalid renewal records; valid separate-question packet; relationships and 2027 dates.')
+print(f'PASS: OpenAPI and JSON schemas; 15 domain records; 4 list envelopes; 4 sources; 3 response fixtures; 5 request/error examples; synchronized error schemas/types; invalid errors rejected; declared 503 responses; {len(negative)} invalid librarian packets; cross-patient defense; 4 invalid renewal records; valid separate-question packet; relationships and 2027 dates.')
 print('Entailment, deployed endpoints and live provider accuracy remain outside these checks.')

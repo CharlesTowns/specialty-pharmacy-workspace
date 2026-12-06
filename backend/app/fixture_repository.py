@@ -1,4 +1,4 @@
-﻿import json
+import json
 from pathlib import Path
 from typing import Any
 
@@ -15,7 +15,11 @@ class FixtureRepository:
     def __init__(self, fixture_directory: Path):
         self.fixture_directory = fixture_directory
 
-    def list_records(self, resource: str) -> list[dict[str, Any]]:
+    def list_records(
+        self,
+        resource: str,
+        patient_id: str | None = None,
+    ) -> list[dict[str, Any]]:
         if resource not in self.ALLOWED_RESOURCES:
             raise ValueError(f"Unsupported resource: {resource}")
 
@@ -28,5 +32,14 @@ class FixtureRepository:
             not isinstance(record, dict) for record in records
         ):
             raise ValueError(f"Invalid fixture structure: {resource}")
+
+        if patient_id is not None:
+            if resource == "patients":
+                raise ValueError("Resource cannot filter by patient")
+
+            return [
+                record for record in records
+                if record.get("patient_id") == patient_id
+            ]
 
         return records

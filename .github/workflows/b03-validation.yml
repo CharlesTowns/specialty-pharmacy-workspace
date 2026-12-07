@@ -1,0 +1,42 @@
+name: B03 validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, ci/b03-validation]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-b03:
+    name: Validate B03 contracts and fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Download repository files
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependencies
+        run: python -m pip install -r B03/validation/requirements.txt
+
+      - name: Validate schemas and fictional records
+        run: python B03/validation/validate.py
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Check TypeScript contracts
+        run: npm exec --yes --package=typescript@7.0.2 -- tsc -p B03/types/tsconfig.json

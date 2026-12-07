@@ -2,7 +2,11 @@
 
 Prepared November 15, 2026. Review branch: `codex/staff-ai-librarian`, based on dashboard PR #9.
 
-## Integrated baseline
+## Current status — December 7, 2026
+
+PRs #9 and #10 have merged. This branch incorporates current `main` (`ba3ba87`), including the synchronized SERVICE_UNAVAILABLE contract, and is being retargeted to `main` for review. The dashboard startup/proxy instructions and AI setup instructions are both retained. Frontend CI remains included. The November notes below are historical evidence, not outstanding contract dependencies or current test results. Final hosted/PostgreSQL/live-provider verification must be tied to the integrated submission commit. Extra startup tests, full HTTP record-field validation, coverage changes and hosted-demo preparation remain separate.
+
+## Historical integrated baseline
 
 The UI review branch contains only the frontend follow-up to dashboard HTTP integration #9 (`5d09818`, including the patient-isolation correction). It requires Juan's #10 (`f4a617d`), which includes #8's corrective commit `4bfea51`, for runtime integration. Backend commits are excluded from the UI PR so they remain reviewable in #8/#10. The local `codex/staff-ai-librarian-preview` branch combines these dependencies for testing. The UI follow-up also retains #7's frontend workflow, broadened to run on all PR target branches so stacked integration reviews receive frontend checks. Existing remote PR branches and `main` are unchanged by publishing this follow-up.
 

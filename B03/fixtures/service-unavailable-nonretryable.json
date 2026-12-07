@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "SERVICE_UNAVAILABLE",
+    "message": "Required information is temporarily unavailable.",
+    "request_id": "req_006",
+    "retryable": false
+  }
+}

@@ -4,10 +4,11 @@ from pathlib import Path
 import os
 from functools import lru_cache
 
-from backend.app.database import get_database_url
+from backend.app.database import DatabaseConfigurationError, get_database_url
 from backend.app.postgres_repository import PostgresRepository
 from backend.app.fixture_repository import FixtureRepository
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Path as ApiPath
+from sqlalchemy.exc import InterfaceError, OperationalError, SQLAlchemyError
 
 app = FastAPI(title="Specialty Pharmacy Workspace API")
 
@@ -38,7 +39,9 @@ def get_repository():
 
 
 @app.get("/api/v1/patients/{patient_id}")
-def get_patient(patient_id: str):
+def get_patient(
+    patient_id: str = ApiPath(pattern=r"^[a-z]+_[0-9]{3}$"),
+):
     patients = get_repository().list_records("patients")
 
     for patient in patients:
@@ -105,7 +108,6 @@ def list_patients(
     return {"items": page, "next_cursor": next_cursor}
 
 
-from fastapi import Path as ApiPath
 
 
 @app.get("/api/v1/prescriptions")
@@ -219,7 +221,7 @@ _error_sequence = count(1)
 _error_lock = Lock()
 
 
-def build_error(code: str, message: str) -> dict:
+def build_error(code: str, message: str, retryable: bool = False) -> dict:
     with _error_lock:
         number = next(_error_sequence)
 
@@ -231,7 +233,7 @@ def build_error(code: str, message: str) -> dict:
             "code": code,
             "message": message,
             "request_id": request_id,
-            "retryable": False,
+            "retryable": retryable,
         }
     }
 
@@ -275,3 +277,149 @@ async def handle_validation_exception(
             "Invalid request parameters",
         ),
     )
+
+
+@app.exception_handler(SQLAlchemyError)
+async def handle_database_exception(
+    request: Request,
+    exc: SQLAlchemyError,
+):
+    """Return a safe envelope without exposing database details."""
+    retryable = isinstance(
+        exc,
+        (OperationalError, InterfaceError),
+    )
+
+    return JSONResponse(
+        status_code=503,
+        content=build_error(
+            "SERVICE_UNAVAILABLE",
+            "Required information is temporarily unavailable.",
+            retryable=retryable,
+        ),
+    )
+
+
+@app.exception_handler(DatabaseConfigurationError)
+async def handle_database_configuration_exception(
+    request: Request,
+    exc: DatabaseConfigurationError,
+):
+    """Return a safe error without exposing configuration details."""
+    return JSONResponse(
+        status_code=503,
+        content=build_error(
+            "SERVICE_UNAVAILABLE",
+            "Required information is temporarily unavailable.",
+            retryable=False,
+        ),
+    )
+
+
+
+# Staff-facing AI Librarian: B03 v0.1.1.
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+from jsonschema import FormatChecker, validate as validate_jsonschema
+from jsonschema.exceptions import ValidationError as SchemaValidationError
+
+from backend.app.groq_adapter import (
+    InvalidModelOutput,
+    ProviderConfigurationError,
+    ProviderUnavailable,
+)
+from backend.app.librarian_orchestrator import build_librarian_response
+from backend.app.librarian_service import (
+    RetrievalIntegrityError,
+    UnknownPatient,
+    UnsupportedClaim,
+)
+
+
+_librarian_spec = json.loads(
+    (FIXTURES.parent / "contracts" / "openapi.json")
+    .read_text(encoding="utf-8-sig")
+)
+
+_librarian_response_schema = {
+    "$ref": "#/components/schemas/LibrarianResponse",
+    "components": _librarian_spec["components"],
+}
+
+
+class LibrarianQueryBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    patient_id: str = Field(
+        pattern=r"^[a-z]+_[0-9]{3}$"
+    )
+    question: str = Field(min_length=1, max_length=2000)
+
+    @field_validator("question")
+    @classmethod
+    def question_must_not_be_blank(cls, value):
+        if not value.strip():
+            raise ValueError("Question must not be blank")
+        return value
+
+
+@app.post("/api/v1/librarian/query")
+def query_librarian(body: LibrarianQueryBody):
+    try:
+        result = build_librarian_response(
+            get_repository(),
+            body.patient_id,
+            body.question,
+        )
+
+        validate_jsonschema(
+            instance=result,
+            schema=_librarian_response_schema,
+            format_checker=FormatChecker(),
+        )
+
+        return result
+
+    except UnknownPatient:
+        raise HTTPException(
+            status_code=404,
+            detail="Patient not found",
+        )
+
+    except RetrievalIntegrityError:
+        return JSONResponse(
+            status_code=503,
+            content=build_error(
+                "SERVICE_UNAVAILABLE",
+                "Required information is temporarily unavailable.",
+                retryable=False,
+            ),
+        )
+
+    except (ProviderConfigurationError, ProviderUnavailable) as exc:
+        retryable = (
+            isinstance(exc, ProviderUnavailable)
+            and exc.retryable
+        )
+
+        return JSONResponse(
+            status_code=503,
+            content=build_error(
+                "PROVIDER_UNAVAILABLE",
+                "The AI provider is temporarily unavailable.",
+                retryable=retryable,
+            ),
+        )
+
+    except (
+        UnsupportedClaim,
+        InvalidModelOutput,
+        SchemaValidationError,
+    ):
+        return JSONResponse(
+            status_code=502,
+            content=build_error(
+                "INVALID_AI_OUTPUT",
+                "The AI response could not be verified.",
+                retryable=False,
+            ),
+        )

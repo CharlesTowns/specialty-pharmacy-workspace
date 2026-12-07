@@ -1,6 +1,6 @@
-# Patient, prescription, and shipment dashboard
+# Staff dashboard and AI Librarian
 
-Local, read-only React/TypeScript frontend for the B03 fictional records. It defaults to Juan’s FastAPI read endpoints through a local development proxy. Start the backend in fixture mode to use the existing B03 fictional records. It does not call a model, carrier, or pharmacy system.
+Local, read-only React/TypeScript frontend for the B03 fictional records. It defaults to Juan’s FastAPI endpoints through a local development proxy. Start the backend in fixture mode to use the existing B03 fictional records. AI questions go through the backend's librarian endpoint; hosted-model access and credentials stay on the backend. No carrier or pharmacy system is contacted.
 
 ## Backend fixture integration
 
@@ -56,7 +56,7 @@ All dates are fixture dates, not current clinical dates. Date-only fill dates us
 - Search names with mixed case; try an unmatched name and clear the search.
 - Use keyboard navigation and a narrow viewport; selected patient buttons expose their pressed state.
 
-Follow-up queues, librarian answers, authoritative references, persistence and authentication are outside this slice. This local demonstration is not a production pharmacy application.
+Follow-up queues, authoritative clinical references, frontend persistence and authentication are outside this slice. This local demonstration is not a production pharmacy application.
 
 ## Shipment panel
 
@@ -66,10 +66,22 @@ The panel follows Charlie’s compact layout: simulated badge, patient/Rx/shipme
 
 ## CI and integration acceptance
 
-Frontend CI is carried separately in PR #12; this dashboard PR includes the demo checklist and startup instructions, but does not add the frontend workflow. Run `npm ci`, `npm test`, and `npm run build` locally until that workflow lands. B03 validation already runs for pull requests targeting `main`. Making checks required is a separate team decision.
+The included `.github/workflows/frontend-validation.yml` retains PR #7's frontend checks and runs `npm ci`, `npm test`, and `npm run build` on all pull requests, pushes to `main` or the CI follow-up branch, and manual dispatch. It uses Node 24, read-only repository permissions, npm caching keyed by the frontend lockfile, and a ten-minute timeout. B03 validation already runs for pull requests targeting `main`. No backend, carrier or model calls are made by the frontend workflow. Making checks required remains a separate team decision.
 
 Use [the demo and integration checklist](docs/DEMO_CHECKLIST.md) to review the five fixture scenarios, keyboard/mobile behavior and HTTP adapter. Record fixture-mode and backend-mode results separately.
 
 ## Integration verification
 
 With both servers running, select each fictional patient and verify the same prescription/shipment scenarios above. Search and clear the search. Stop the backend: requests should show an error and Retry, never local fixture results. Restart in fixture mode and retry. Browser network requests should target `/api/v1/...` on the Vite origin. Existing UI tests cover stale selection responses; HTTP adapter tests cover routes, query encoding, envelopes, structured failures, network failures and timeout.
+
+## AI Librarian integration
+
+Juan's PR #10 and the dashboard read routes are now integrated from `main`. Select a patient to see the staff-facing AI panel. It sends only `{ patient_id, question }` to `POST /api/v1/librarian/query`, using the same `VITE_API_BASE_URL` as the dashboard. Questions are trimmed and limited to 2,000 characters. The 25-second frontend timeout allows time for the backend's 12-second provider timeout plus retrieval. Requests are aborted on patient changes; late responses cannot populate another patient's workspace.
+
+The separate `librarianService.ts` validates successful responses against the existing B03 v0.1.1 JSON Schema with date-time checking, verifies the patient ID, rejects duplicate source IDs and unresolved claim citations, and renders the answer, per-claim source links, source excerpts/locators/retrieval times, missing information, review reasons, limitations and request reference. Locators and model text are rendered as plain text. These checks do not establish clinical or factual correctness; grounding remains a backend responsibility.
+
+The backend must have `GROQ_API_KEY` set in its process environment for supported record questions that invoke the hosted model. The current launcher does not load a dotenv file. Configure credentials privately on the backend, then restart it; never put a provider key in a `VITE_` variable or commit it. Missing-evidence and clinical-escalation paths can work without a provider call. The standalone `VITE_DATA_SOURCE=fixtures` mode explicitly disables questions rather than inventing answers.
+
+Retryable errors offer **Retry question**, which resends the original submitted question. Other errors retain the editable input. A new submission clears the previous answer. `SERVICE_UNAVAILABLE` is included in the synchronized B03 contract inherited from `main` and is handled by the UI. This UI follow-up adds no new shared contract or backend behavior.
+
+See [AI integration handoff](docs/AI_INTEGRATION_HANDOFF.md) for review findings, validation, merge dependencies, and the joint test checklist.

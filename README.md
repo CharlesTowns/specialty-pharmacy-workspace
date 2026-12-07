@@ -21,7 +21,7 @@ references, with supporting sources displayed.
 - B03 scenarios, fixtures, and proposed interface contracts are included.
 - A local React/TypeScript patient, prescription, and shipment dashboard is available in
   `frontend/`, using the backend API in fixture mode, with an optional standalone fixture adapter.
-- Backend fixture-mode dashboard integration is available locally; database-backed dashboard verification and live AI integration remain pending.
+- Backend fixture-mode dashboard and staff-facing AI Librarian integration are available locally. Database-backed UI verification and a live hosted-model end-to-end test remain pending.
 
 Documentation and interfaces remain subject to team review.
 
@@ -138,7 +138,7 @@ npm run dev
 Open the local URL printed by Vite. Run `npm test` for frontend behavior checks
 and `npm run build` for strict type checking and a production build. See
 [frontend/README.md](frontend/README.md) for scope, architecture, and acceptance
-cases. Start the backend in fixture mode as documented below, or explicitly select the standalone fixture adapter. No live pharmacy/model connection is included.
+cases. Start the backend in fixture mode as documented below, or explicitly select the standalone fixture adapter. Hosted-model questions require the backend provider configuration described in the frontend README; no live pharmacy connection is included.
 
 ### Dashboard HTTP integration (local work)
 

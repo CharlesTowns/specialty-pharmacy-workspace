@@ -20,7 +20,8 @@ body {
   margin: 0;
 }
 button,
-input {
+input,
+textarea {
   font: inherit;
 }
 button {
@@ -43,10 +44,56 @@ button:hover {
 }
 button:focus-visible,
 input:focus-visible,
+textarea:focus-visible,
 a:focus-visible {
   outline: 3px solid #297b69;
   outline-offset: 3px;
 }
+.librarian-panel {
+  margin-top: 24px;
+  padding: 26px;
+  border: 1px solid #d5dfd6;
+  border-radius: 12px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.librarian-heading, .librarian-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.librarian-panel label { display: block; font-weight: 600; margin-bottom: 8px; }
+.librarian-panel textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #9db8ab;
+  border-radius: 8px;
+  color: #213f3d;
+  background: #fbfcfa;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+.librarian-panel h3 { font-size: 16px; margin: 20px 0 8px; }
+.librarian-panel ul { padding-left: 22px; }
+.librarian-panel li { margin-bottom: 8px; }
+.librarian-panel p { margin-bottom: 12px; }
+.librarian-notice { padding: 16px; margin: 16px 0; border-left: 4px solid #a56b18; background: #fff5e4; border-radius: 6px; }
+.librarian-notice h3 { margin-top: 0; }
+.librarian-meta, .librarian-disclaimer, .librarian-actions small { color: #53685d; font-size: 12px; }
+.librarian-meta { display: block; }
+.librarian-answer { white-space: pre-wrap; color: #213f3d; }
+.librarian-status { font-weight: 600; color: #214f43; }
+.librarian-result { border-top: 1px solid #d5dfd6; margin-top: 20px; padding-top: 18px; }
+.librarian-citation { color: #21654f; margin-right: 6px; }
+.librarian-sources { list-style: none; padding-left: 0 !important; }
+.librarian-sources li { background: #f3f6f2; border-radius: 8px; padding: 14px; scroll-margin-top: 20px; }
+.librarian-sources p { margin: 8px 0; }
+.librarian-disclaimer { border-top: 1px solid #d5dfd6; margin-top: 20px; padding-top: 14px; }
+@media (max-width: 620px) { .librarian-panel { padding: 18px; } }
 h1,
 h2,
 h3,

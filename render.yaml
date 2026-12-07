@@ -1,0 +1,22 @@
+# Review and approve initial deployment only after the full release passes CI.
+# No repository secrets or Render deployment credentials are needed by CI.
+services:
+  - type: web
+    name: specialty-pharmacy-capstone-demo
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: checksPass
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: PHARMACY_DATA_BACKEND
+        value: fixtures
+      - key: PHARMACY_DEMO_AI_PER_MINUTE
+        value: "8"
+      - key: PHARMACY_DEMO_USER
+        sync: false
+      - key: PHARMACY_DEMO_PASSWORD
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false

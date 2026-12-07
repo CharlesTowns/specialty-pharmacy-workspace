@@ -1,0 +1,18 @@
+# Review and approve initial deployment only after the full release passes CI.
+# The existing environment group is managed in Render, not in this Blueprint.
+# Verify the first sync reuses the intended project/environment and group.
+projects:
+  - name: CMSC495
+    environments:
+      - name: AI-Assisted Specialty Pharmacy Workspace
+        services:
+          - type: web
+            name: specialty-pharmacy-capstone-demo
+            runtime: docker
+            plan: free
+            branch: main
+            autoDeployTrigger: checksPass
+            dockerfilePath: ./Dockerfile
+            healthCheckPath: /healthz
+            envVars:
+              - fromGroup: cmsc495-demo-config

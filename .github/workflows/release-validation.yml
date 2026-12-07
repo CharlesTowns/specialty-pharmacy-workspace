@@ -1,0 +1,82 @@
+# This check runs on every candidate merge to main and every resulting main push.
+# Render's checksPass auto-deploy watches the checks of the deployed commit.
+# No path filters, secrets, continue-on-error, or conditional validation jobs.
+name: Release validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-validation:
+    name: Validate complete demo release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PHARMACY_DATA_BACKEND: fixtures
+      VITE_DATA_SOURCE: http
+      VITE_API_BASE_URL: /api/v1
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Require integrated AI frontend
+        run: |
+          test -f frontend/src/components/LibrarianPanel.tsx
+          test -f frontend/src/services/librarianService.ts
+          test -f frontend/src/test/librarian.test.tsx
+          test -f .github/workflows/frontend-validation.yml
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            B03/validation/requirements.txt
+      - name: Install pinned backend and contract dependencies
+        run: python -m pip install -r backend/requirements.txt -r B03/validation/requirements.txt
+      - name: Validate B03 and backend
+        run: |
+          python B03/validation/validate.py
+          python -m pytest -q backend/tests deploy/tests
+          python -m alembic upgrade head --sql > "$RUNNER_TEMP/pharmacy-migrations.sql"
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Validate TypeScript contracts
+        run: npm exec --yes --package=typescript@7.0.2 -- tsc -p B03/types/tsconfig.json
+      - name: Install locked frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: Test and build integrated frontend
+        working-directory: frontend
+        run: |
+          npm test
+          npm run build
+      - name: Build the deployment image
+        run: docker build --tag cmsc495-release-smoke:ci .
+      - name: Smoke test actual image with no external network or real secrets
+        run: |
+          docker run --detach --name cmsc495-release-smoke --network none \
+            -e PORT=10000 \
+            -e PHARMACY_DATA_BACKEND=fixtures \
+            -e PHARMACY_DEMO_USER=ci-demo \
+            -e PHARMACY_DEMO_PASSWORD=ci-test-only-not-a-secret \
+            -e GROQ_API_KEY=ci-test-only-not-a-secret \
+            -e PHARMACY_DEMO_AI_PER_MINUTE=8 \
+            cmsc495-release-smoke:ci
+          docker exec -i cmsc495-release-smoke python - < deploy/ci/smoke_container.py
+      - name: Remove owned smoke container
+        if: always()
+        run: docker rm -f cmsc495-release-smoke 2>/dev/null || true

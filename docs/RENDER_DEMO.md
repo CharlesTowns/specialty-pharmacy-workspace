@@ -37,9 +37,12 @@ this named check required on main once it exists, to block failing merges.
 Render watches main with **After CI Checks Pass** (`autoDeployTrigger:
 checksPass`). Render considers success, neutral and skipped GitHub checks
 passing, and does not deploy a new commit when it sees zero checks or a
-failed check. Do not weaken the unconditional release job or bypass it
-with a manual deploy. A green check is evidence of its tested scope, not
-clinical readiness or a guarantee of live provider availability.
+failed check. This gate applies to code-triggered auto-deploys; Render
+configuration changes, including changes to a linked environment group,
+can trigger deployments independently. Review and coordinate those changes
+separately. Do not weaken the unconditional release job or bypass it with
+a manual deploy. A green check is evidence of its tested scope, not clinical
+readiness or a guarantee of live provider availability.
 
 ## Architecture and access
 
@@ -56,22 +59,26 @@ The model is openai/gpt-oss-20b through the existing GroqCloud backend adapter.
 
 ## Initial setup (after the complete release and CI are approved)
 
-1. In Render, use the existing CMSC495 project/workspace. Connect the GitHub
-   deployment credential under Account Settings > Git Deployment Credentials.
-   Charlie must authorize access to the private repository in the Render
-   GitHub App installation. Grant only the needed repository access.
+1. In Render, use the existing CMSC495 project and its environment
+   `AI-Assisted Specialty Pharmacy Workspace`. The existing GitHub
+   deployment credential must have access to the team's private repository.
+   Charlie has authorized this connection; verify repository access remains
+   limited to the intended repository for this demo.
 2. Once the deployment PR is merged and the exact main SHA has a green
-   release check, create one Web Service using the root render.yaml Blueprint
-   and main. Review the planned first sync before approving it; avoid
-   creating a duplicate service if one already exists. Alternatively configure
-   a Docker Web Service manually from repository root, Dockerfile
-   ./Dockerfile, branch main, health check /healthz, and Auto-Deploy
-   After CI Checks Pass. The first deployment is a separate approval;
-   do not use service creation to test an incomplete main.
-3. Enter these values in Render's server-side environment settings, never
-   in the repository or a frontend build variable:
+   release check, plan the root render.yaml Blueprint from main. Confirm the
+   plan reuses the existing CMSC495 project and named environment, creates
+   only the intended capstone web service, and links the existing
+   `cmsc495-demo-config` environment group. Stop if it proposes duplicate
+   projects, groups, or unrelated resource changes. Approve only after
+   reviewing the plan and receiving separate authorization to deploy.
+   Alternatively, configure a Docker Web Service manually within that
+   environment, from the repository root, Dockerfile ./Dockerfile, branch
+   main, health check /healthz, and Auto-Deploy After CI Checks Pass. Link
+   the existing group during setup. Do not create both services.
+3. The manually prepared `cmsc495-demo-config` group is scoped to the
+   capstone environment and supplies these five server-side variables:
 
-   | Key | Value |
+   | Key | Expected value |
    | --- | --- |
    | PHARMACY_DATA_BACKEND | fixtures |
    | PHARMACY_DEMO_AI_PER_MINUTE | 8 |
@@ -79,14 +86,18 @@ The model is openai/gpt-oss-20b through the existing GroqCloud backend adapter.
    | PHARMACY_DEMO_PASSWORD | unique, high-entropy shared demo password |
    | GROQ_API_KEY | separately created temporary GroqCloud demo key |
 
-   The Blueprint prompts for the three secret values marked sync: false
-   on its initial setup. Add missing secrets manually if updating an existing
-   service. No Render API key, deploy hook, GitHub Actions secret, or hosted
-   PostgreSQL password is needed for native CI-gated auto-deploy.
-4. Create a distinct GroqCloud API key, ideally in a dedicated project
-   with the smallest appropriate model/usage limits that the account permits.
-   Check quota and budget controls before activation. Keep the key private,
-   monitor usage, and revoke it after grading. Never paste it into chat.
+   Verify the names and settings in Render without exposing credentials.
+   The Blueprint references this existing group with `fromGroup`; it
+   does not create, manage, or duplicate the group or its secret values.
+   Avoid service-level overrides of these five variables. Never put
+   credentials in source control or frontend build variables. No Render
+   API key, deploy hook, GitHub Actions secret, or hosted PostgreSQL
+   password is needed for native CI-gated auto-deploy.
+4. Use the separate demo key in the existing CMSC495 GroqCloud project
+   (currently named Default Project), restricted to openai/gpt-oss-20b.
+   Local and hosted keys share the project's limits. Check quotas and
+   budget controls, monitor usage, and revoke the demo key after grading.
+   Keep the key private; never paste it into chat.
 5. Approve initial deployment only with the team's permission. Confirm
    the actual deployed SHA matches the green main commit. Test the HTTPS
    link externally: unauthorized requests must fail, valid demo credentials

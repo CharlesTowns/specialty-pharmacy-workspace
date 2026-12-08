@@ -158,9 +158,12 @@ not freely generated factual prose. The backend resolves each ID against
 the current request's trusted catalog, rejects unknown or duplicate IDs,
 and constructs the answer and source references. Known clinical requests,
 explicit foreign record references and ambiguous records can be handled
-without a provider call. Required factual topics and available overview
-statuses are checked for completeness; an incomplete result is not
-presented as a complete answer. Each eligible question uses one provider
+without a provider call. A bounded, deterministic completeness check
+accounts for recognized compound sub-requests and paraphrases (such as ETA).
+Unresolved or unsupported compound parts trigger insufficient evidence,
+rather than a partial answer marked complete. All identified required facts
+and requested overview resources must be covered. This is not an unrestricted
+natural-language completeness guarantee. Each eligible question uses one provider
 request. The model has no database access, mutation tools, or authority to
 change patient scope.
 
@@ -211,6 +214,7 @@ see the [deployment guide](docs/RENDER_DEMO.md#continuous-deployment).
 | Live hosted acceptance, December 7 | 14/14 unique checks passed across corrected runs; five patient workflows, five AI scenarios, login, search, mobile viewport and browser error checks |
 | Hosted MVP AI examples | Correct cited fill-date and shipment-status answers; safe cross-patient abstention, missing evidence and pharmacist escalation |
 | AI enhancement validation, PR #16 | 194 backend/deployment tests passed (44 additional passing cases), 6 PostgreSQL-specific skips in fixture mode; 62 unchanged frontend tests passed; all five GitHub CI checks passed, including the Docker release build and isolated container smoke |
+| Compound completeness review fix, PR #16 | Local fixture-mode regression: 213 backend/deployment tests passed (19 additional cases after review), 6 PostgreSQL-specific skips; frontend and public contracts unchanged |
 | Enhancement live acceptance | 4/4 actual GroqCloud scenarios and 7/7 deterministic safety checks passed; four provider calls, no detected incorrect facts or foreign citations in the final bounded run |
 | Earlier local PostgreSQL Alpha | 15 fictional records verified; 6/6 integrity constraint tests passed; 140/140 expected HTTP responses |
 | Earlier local backend coverage | 90% line coverage of measured backend.app modules in fixture mode; 568 statements, 56 missed |
@@ -223,7 +227,7 @@ and [deployment/benchmark evidence](docs/RENDER_DEMO.md#release-and-validation-e
 The MVP hosted acceptance revision was
 `0041d02348acbe2e9d00541ce19bda72ae08611c`.
 
-The tested enhancement revision is
+The original tested enhancement revision (before the completeness review fix) is
 `5ea3fb0fb36383338708eae3019a852440060a4e`.
 See its [complete release CI run](https://github.com/CharlesTowns/specialty-pharmacy-workspace/actions/runs/47965878352).
 The final local live-model acceptance measured API response times of

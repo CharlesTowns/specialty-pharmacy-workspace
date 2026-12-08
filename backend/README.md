@@ -114,8 +114,11 @@ a bounded catalog of approved facts from the selected patient's records.
 The model returns a structured status and request-local fact IDs; it does
 not write the answer or supply the public citations on that route.
 The backend resolves IDs to canonical claim text and trusted sources,
-checks required facts and overview completeness, and returns the existing
-B03 v0.1.1 response. Unknown or duplicate IDs and malformed output are
+checks identified required facts and requested overview resources, and returns
+the existing B03 v0.1.1 response. The deterministic compound-request gate
+recognizes supported paraphrases such as ETA and returns insufficient evidence
+for unsupported or unresolved compound parts. It is a bounded safeguard,
+not a general-purpose natural-language parser. Unknown or duplicate IDs and malformed output are
 rejected. Known clinical requests, explicit foreign patient/record
 references and ambiguous record selections can be rejected or escalated
 without contacting the provider. A model-directed clinical review is also
@@ -142,8 +145,10 @@ also validates B03, TypeScript, frontend, migration SQL, and the Docker
 container. See [recorded validation evidence](../docs/RENDER_DEMO.md#release-and-validation-evidence)
 for the measured scope and revision distinctions. The tested enhancement
 revision passed 194 backend/deployment tests in fixture mode, with six
-PostgreSQL-specific skips. Its local live-model acceptance and release CI
-are recorded separately in the deployment guide.
+PostgreSQL-specific skips. The subsequent compound completeness review fix
+passed 213 local backend/deployment tests, including 19 new regression cases,
+with the same six skips. The original revision's live-model acceptance and
+release CI are recorded separately in the deployment guide.
 
 ## Supported endpoints
 

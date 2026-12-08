@@ -97,8 +97,11 @@ rehearse again when the service is available.
 Explain that the backend retrieves the selected patient's records, restricts
 permitted facts and verifies citations. On the enhanced route, the model
 selects request-local fact IDs and the backend constructs the canonical
-answer. Unknown IDs and incomplete required facts are rejected. Known
-clinical and missing-evidence cases can be handled without a model call.
+answer. Unknown IDs and incomplete identified required facts are rejected.
+A bounded compound-request gate treats supported paraphrases such as ETA as
+required topics, and refuses unsupported or unresolved compound parts rather
+than marking a partial answer complete. Known clinical and missing-evidence
+cases can be handled without a model call.
 The interface is unchanged, and the model has no authority to write data.
 Do not claim universal question understanding or clinical accuracy.
 
@@ -110,8 +113,11 @@ passed 150 backend/deployment tests and 62 frontend tests, plus 14/14 unique
 hosted acceptance scenarios across corrected runs. The tested PR #16
 enhancement passed 194 backend/deployment tests and 62 frontend tests
 (256 total), all five CI checks, four live model scenarios and seven
-deterministic safety checks. Distinguish the original hosted acceptance
-from the enhancement's local API acceptance and use the actual deployed
+deterministic safety checks. The subsequent compound completeness review fix
+passed 213 local backend/deployment tests (19 new regression cases; six
+PostgreSQL-specific skips), with no frontend or public contract changes.
+Distinguish the original hosted acceptance, enhancement's local API acceptance
+and review-fix regression evidence; use the actual deployed
 revision when describing the recording. Six PostgreSQL-specific tests
 are skipped in fixture mode.
 The local live-model enhancement run averaged approximately 658 ms over
@@ -329,9 +335,21 @@ in the team's validation evidence outside source control.
 was validated at revision `5ea3fb0fb36383338708eae3019a852440060a4e`.
 All five GitHub candidate checks passed, including the
 [complete release job](https://github.com/CharlesTowns/specialty-pharmacy-workspace/actions/runs/47965878352)
-with Docker build and isolated container smoke. The fixture-mode suite
-passed 194 backend/deployment tests (44 additional passing cases), with
-six PostgreSQL-specific skips; all 62 frontend tests passed unchanged.
+with Docker build and isolated container smoke. That original revision's
+fixture-mode suite passed 194 backend/deployment tests (44 additional
+passing cases), with six PostgreSQL-specific skips; all 62 frontend tests
+passed unchanged.
+
+Following review, the compound completeness fix passed 213 local
+backend/deployment tests (19 new regression cases), with six
+PostgreSQL-specific skips and unchanged frontend/public contracts.
+API/adapter regressions verify that a supported question combined with
+an unsupported tracking-number request abstains before a provider call;
+shipment status combined with ETA requires both identified facts. Missing
+requested overview resources also cause abstention. These are local
+fixture/mock-provider checks, separate from the original live-model and
+CI results below. The completeness gate is deliberately bounded, not a
+guarantee of recognizing every possible natural-language sub-request.
 
 The final bounded local API evaluation used the actual GroqCloud
 `openai/gpt-oss-20b` model and fictional patient records:

@@ -42,7 +42,9 @@ SOURCE_FIELDS = {
 }
 
 
-def collect_patient_sources(repository, patient_id: str) -> list[dict]:
+def collect_patient_sources(
+    repository, patient_id: str, *, patient_directory=None
+) -> list[dict]:
     """Build trusted evidence from one selected fictional patient."""
 
     if not isinstance(patient_id, str) or not re.fullmatch(
@@ -50,7 +52,10 @@ def collect_patient_sources(repository, patient_id: str) -> list[dict]:
     ):
         raise ValueError("Invalid patient ID")
 
-    patients = repository.list_records("patients")
+    patients = (
+        repository.list_records("patients")
+        if patient_directory is None else patient_directory
+    )
 
     matching_patients = [
         patient for patient in patients

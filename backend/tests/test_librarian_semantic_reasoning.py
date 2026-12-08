@@ -63,7 +63,7 @@ def provider_json(draft):
     )
 
 
-def api_with_provider(question, handler, patient_id="pat_001"):
+def api_with_provider(question, handler, patient_id="pat_001", expected_calls=1):
     requests = []
 
     def capture(request):
@@ -78,7 +78,7 @@ def api_with_provider(question, handler, patient_id="pat_001"):
 
     with patch("backend.app.librarian_orchestrator.generate_draft", side_effect=adapter):
         response = post(patient_id, question)
-    assert len(requests) == 1
+    assert len(requests) == expected_calls
     return response
 
 
@@ -339,3 +339,84 @@ def test_narrow_summary_does_not_require_unrequested_status():
     ))
     assert result["status"] == "answered"
     assert result["answer"] == REFILLS
+
+
+@pytest.mark.parametrize("question", [
+    "What is the shipment status and tracking number?",
+    "What is the tracking number and shipment status?",
+    "What is the shipment status, ETA, and tracking reference?",
+    "What is the shipment status and why is the shipment delayed?",
+    "What is the shipment status plus the delivery address?",
+    "What is the shipment status and the carrier?",
+    "What is the shipment status? What is the tracking number?",
+    "Summarize prescriptions and shipments, including shipment status and tracking number.",
+    "What is the shipment status and ETA and what is the cost?",
+])
+def test_supported_plus_unresolved_compound_abstains_before_provider(question):
+    # If the completeness gate were bypassed, the real adapter would
+    # receive a valid but partial selection from the mocked provider.
+    def handler(payload):
+        data = json.loads(payload["messages"][1]["content"])
+        return provider_json(select_facts(data["sources"], [SHIPMENT]))
+
+    result = assert_contract(api_with_provider(question, handler, expected_calls=0))
+    assert result["status"] == "insufficient_evidence"
+    assert result["insufficient_evidence"] is True
+    assert result["missing_information"]
+    assert not result["claims"] and not result["sources"]
+
+
+@pytest.mark.parametrize("question", [
+    "What is the shipment status and ETA?",
+    "What is the ETA and shipment status?",
+    "Has it shipped yet, and when will the package arrive?",
+    "What is the shipment status? What's the ETA?",
+])
+@pytest.mark.parametrize("complete", [False, True])
+def test_compound_paraphrased_topics_must_all_be_selected(question, complete):
+    def handler(payload):
+        data = json.loads(payload["messages"][1]["content"])
+        required = {f["text"] for s in data["sources"] for f in s["facts"] if f["required"]}
+        assert required == {SHIPMENT, DELIVERY}
+        return provider_json(select_facts(
+            data["sources"], [SHIPMENT, DELIVERY] if complete else [SHIPMENT]
+        ))
+
+    result = assert_contract(api_with_provider(question, handler))
+    if complete:
+        assert result["status"] == "answered"
+        assert {claim["text"] for claim in result["claims"]} == {SHIPMENT, DELIVERY}
+        assert {source["record_id"] for source in result["sources"]} == {"shp_001"}
+        assert not result["missing_information"]
+    else:
+        assert result["status"] == "insufficient_evidence"
+        assert result["missing_information"]
+        assert not result["claims"] and not result["sources"]
+
+
+def test_compound_overview_missing_requested_resource_abstains():
+    with patch("backend.app.librarian_orchestrator.generate_draft", side_effect=no_model):
+        result = assert_contract(post(
+            "pat_002", "Summarize prescriptions and shipments"
+        ))
+    assert result["status"] == "insufficient_evidence"
+    assert result["missing_information"]
+    assert not result["claims"] and not result["sources"]
+
+
+def test_compound_overview_with_explicit_fields_passes():
+    def handler(payload):
+        data = json.loads(payload["messages"][1]["content"])
+        required = {f["text"] for s in data["sources"] for f in s["facts"] if f["required"]}
+        assert required == {PRESCRIPTION, REFILLS, FILL, SHIPMENT, DELIVERY}
+        return provider_json(select_facts(data["sources"], sorted(required)))
+
+    result = assert_contract(api_with_provider(
+        "Give me a quick overview of this patient's prescriptions and shipment, including fill date, refills, shipment status and estimated delivery.",
+        handler,
+    ))
+    assert result["status"] == "answered"
+    assert {claim["text"] for claim in result["claims"]} == {
+        PRESCRIPTION, REFILLS, FILL, SHIPMENT, DELIVERY,
+    }
+    assert {source["record_id"] for source in result["sources"]} == {"rx_001", "shp_001"}
